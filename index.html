@@ -141,7 +141,7 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 12px;
     }
 
@@ -155,22 +155,24 @@
       margin-bottom: 3px;
     }
 
-    .meta-item span, .meta-item select {
+    .meta-item span {
       font-size: 14px;
       font-weight: 500;
       color: var(--ink);
     }
 
-    select {
-      width: 100%;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
+    .active-period-pill {
+      display: inline-block;
+      background: var(--bg-sand);
+      color: var(--burgundy);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 3px 10px;
       border-radius: 6px;
-      background: var(--bg-ivory);
-      font-family: inherit;
+      border: 1px solid var(--gold-soft);
     }
 
-    /* Calendar Card & Edit Mode Indicator */
+    /* Calendar Card & Infinite Scroll Viewport */
     .cal-card {
       position: relative;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -179,6 +181,12 @@
     .cal-card.editing {
       border-color: var(--burgundy);
       box-shadow: 0 0 0 2px rgba(74, 13, 24, 0.12);
+    }
+
+    .cal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .edit-status-banner {
@@ -199,7 +207,6 @@
       display: flex;
     }
 
-    /* Monthly Interactive Calendar Grid */
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -213,15 +220,52 @@
       border-bottom: 1px solid var(--border);
     }
 
+    /* Contenedor con scroll eterno vertical (estilo Supershift) */
+    .infinite-cal-viewport {
+      height: 410px;
+      overflow-y: auto;
+      scroll-behavior: auto;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .month-block {
+      padding-top: 8px;
+    }
+
+    .month-sticky-label {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 6px 4px;
+      border-bottom: 1px solid #EFEAE4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .month-sticky-label span.sub-hint {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       border-left: 1px solid #EFEAE4;
-      border-top: 1px solid #EFEAE4;
     }
 
     .cal-cell {
-      min-height: 78px;
+      min-height: 76px;
       border-right: 1px solid #EFEAE4;
       border-bottom: 1px solid #EFEAE4;
       padding: 4px 3px;
@@ -319,10 +363,12 @@
     .cal-legend {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-top: 8px;
       font-size: 11px;
       color: var(--ink-muted);
+      flex-wrap: wrap;
     }
 
     .legend-dot-holiday {
@@ -332,6 +378,7 @@
       background: var(--holiday-bg);
       border: 1px solid #FBCFE8;
       display: inline-block;
+      margin-right: 4px;
     }
 
     /* Day Inspector Card (Read-Only + Add Shift Shortcut, Supershift Style) */
@@ -392,10 +439,6 @@
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
     }
 
     .inspector-add-btn {
@@ -1125,21 +1168,20 @@
           <span>Amor GmbH · Abacus Accounting</span>
         </div>
         <div class="meta-item">
-          <label>Periodo de Liquidación</label>
-          <select id="monthSelect" onchange="onMonthChange()">
-            <option value="2026-11" selected>Noviembre 2026</option>
-            <option value="2026-12">Diciembre 2026</option>
-            <option value="2027-01">Enero 2027</option>
-          </select>
+          <label>Periodo Activo</label>
+          <span class="active-period-pill" id="activePeriodBadge">Noviembre 2026</span>
         </div>
       </div>
     </section>
 
-    <!-- 2. Calendario con Modo Edición protegido + Festivos España -->
+    <!-- 2. Calendario Eterno con Scroll Continuo (estilo Supershift) -->
     <section class="card cal-card no-print" id="calCard">
       <div class="card-title">
-        <span id="calTitle">Calendario · Noviembre 2026</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="openTplModal()">⚙ Mis Turnos</button>
+        <span id="calTitle">Noviembre 2026</span>
+        <div class="cal-header-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToInitialMonth()">Hoy</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openTplModal()">⚙ Mis Turnos</button>
+        </div>
       </div>
 
       <div class="edit-status-banner">
@@ -1147,7 +1189,7 @@
         <button type="button" class="btn btn-sm" style="background:#FFFFFF; color:var(--burgundy); height:26px;" onclick="setEditMode(false)">Listo</button>
       </div>
 
-      <!-- Cuadrícula del mes -->
+      <!-- Cabecera fija de días de la semana -->
       <div class="cal-weekdays">
         <div>Lun</div>
         <div>Mar</div>
@@ -1157,10 +1199,13 @@
         <div>Sáb</div>
         <div>Dom</div>
       </div>
-      <div class="cal-grid" id="calGrid"></div>
+
+      <!-- Visor con desplazamiento infinito hacia arriba y abajo -->
+      <div class="infinite-cal-viewport" id="calViewport"></div>
 
       <div class="cal-legend">
-        <span><i class="legend-dot-holiday"></i> Festivo nacional / autonómico</span>
+        <span><i class="legend-dot-holiday"></i> Festivo nacional</span>
+        <span>Desliza ↑↓ para cambiar de mes</span>
       </div>
 
       <!-- Visor rápido del día (solo lectura + acceso directo a añadir turno, sin botón de borrar) -->
@@ -1233,7 +1278,7 @@
       </div>
     </section>
 
-    <!-- 3. Resumen total de horas del mes -->
+    <!-- 3. Resumen total de horas del mes activo -->
     <section class="kpi-grid">
       <div class="kpi-box">
         <div class="kpi-label">Ordinarias</div>
@@ -1261,7 +1306,7 @@
 
     <section class="card list-card" id="listCard">
       <div class="card-title">
-        <span>Listado Resumen Mensual del Registro de Jornada</span>
+        <span id="listTableTitle">Listado Resumen Mensual · Noviembre 2026</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -1287,7 +1332,7 @@
         <span>Validación y Firma Electrónica del Trabajador</span>
       </div>
       <p style="font-size: 13px; color: var(--ink-muted);">
-        Dibuja tu rúbrica en el recuadro para estamparla en todas las jornadas registradas del mes y generar la huella criptográfica inalterable (SHA-256).
+        Dibuja tu rúbrica en el recuadro para estamparla en todas las jornadas registradas del mes activo y generar la huella criptográfica inalterable (SHA-256).
       </p>
 
       <div class="sig-container">
@@ -1397,17 +1442,28 @@
   </div>
 
   <script>
-    // Festivos oficiales en España (Nacionales + Madrid)
-    const SPAIN_HOLIDAYS = {
-      '2026-11-01': 'Todos los Santos',
-      '2026-11-02': 'Traslado Santos',
-      '2026-11-09': 'La Almudena',
-      '2026-12-06': 'Constitución',
-      '2026-12-08': 'Inmaculada',
-      '2026-12-25': 'Navidad',
-      '2027-01-01': 'Año Nuevo',
-      '2027-01-06': 'Reyes Magos'
+    const MONTH_NAMES = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+    // Festivos fijos nacionales en España (aplican en cualquier año) + festivos Madrid
+    const FIXED_SPAIN_HOLIDAYS = {
+      '01-01': 'Año Nuevo',
+      '01-06': 'Reyes Magos',
+      '05-01': 'Día del Trabajo',
+      '05-02': 'Com. Madrid',
+      '05-15': 'San Isidro',
+      '08-15': 'Asunción',
+      '10-12': 'Fiesta Nacional',
+      '11-01': 'Todos los Santos',
+      '11-09': 'La Almudena',
+      '12-06': 'Constitución',
+      '12-08': 'Inmaculada',
+      '12-25': 'Navidad'
     };
+
+    function getHolidayName(isoDate) {
+      const mmdd = isoDate.slice(5);
+      return FIXED_SPAIN_HOLIDAYS[mmdd] || null;
+    }
 
     const PALETTE = ['#4A0D18', '#2563EB', '#16A34A', '#D97706', '#9333EA', '#0D9488'];
     let selectedSwatch = PALETTE[0];
@@ -1424,6 +1480,12 @@
     let activeToolId = templates[0]?.id || null;
     let isEditMode = false;
     let inspectedDate = null;
+
+    // Estado del calendario infinito (mes activo sincronizado al hacer scroll)
+    let activeMonthVal = '2026-11';
+    let minLoadedDate = new Date(2026, 7, 1);  // Agosto 2026
+    let maxLoadedDate = new Date(2027, 3, 1);  // Abril 2027
+    let isExtending = false;
 
     function saveTemplates() {
       localStorage.setItem('amor_shift_templates', JSON.stringify(templates));
@@ -1460,6 +1522,177 @@
     let signatureDataUrl = null;
     let isListOpen = false;
 
+    function formatMonthTitle(monthVal) {
+      const [y, m] = monthVal.split('-');
+      return `${MONTH_NAMES[Number(m)]} ${y}`;
+    }
+
+    function setActiveMonth(monthVal) {
+      if (activeMonthVal === monthVal) return;
+      activeMonthVal = monthVal;
+      const title = formatMonthTitle(monthVal);
+      document.getElementById('calTitle').textContent = title;
+      document.getElementById('activePeriodBadge').textContent = title;
+      document.getElementById('listTableTitle').textContent = `Listado Resumen Mensual · ${title}`;
+      document.getElementById('inDate').value = `${monthVal}-01`;
+      invalidateSeal();
+      renderShiftsTable();
+    }
+
+    function buildMonthElement(year, month) {
+      const monthStr = String(month).padStart(2, '0');
+      const monthVal = `${year}-${monthStr}`;
+
+      const block = document.createElement('div');
+      block.className = 'month-block';
+      block.dataset.month = monthVal;
+
+      const sticky = document.createElement('div');
+      sticky.className = 'month-sticky-label';
+      sticky.innerHTML = `<span>${MONTH_NAMES[month]} ${year}</span><span class="sub-hint">${monthVal}</span>`;
+      block.appendChild(sticky);
+
+      const grid = document.createElement('div');
+      grid.className = 'cal-grid';
+
+      const firstDay = new Date(year, month - 1, 1).getDay();
+      const startOffset = (firstDay + 6) % 7;
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-cell empty';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dd = String(d).padStart(2, '0');
+        const isoDate = `${year}-${monthStr}-${dd}`;
+        const dayOfWeek = (startOffset + d - 1) % 7;
+        const holidayName = getHolidayName(isoDate);
+
+        const cell = document.createElement('div');
+        cell.className = 'cal-cell'
+          + (dayOfWeek >= 5 ? ' weekend' : '')
+          + (holidayName ? ' holiday' : '')
+          + (!isEditMode && inspectedDate === isoDate ? ' selected-day' : '');
+        cell.dataset.date = isoDate;
+        cell.onclick = () => handleDayClick(isoDate);
+
+        const dayHeader = document.createElement('div');
+        dayHeader.className = 'cal-day-header';
+        dayHeader.innerHTML = `<span class="cal-day-num">${d}</span>`;
+        cell.appendChild(dayHeader);
+
+        if (holidayName) {
+          const hTag = document.createElement('div');
+          hTag.className = 'cal-holiday-tag';
+          hTag.textContent = holidayName;
+          cell.appendChild(hTag);
+        }
+
+        const dayShifts = shifts
+          .filter(s => s.date === isoDate)
+          .sort((a, b) => a.start.localeCompare(b.start));
+
+        dayShifts.forEach(s => {
+          const pill = document.createElement('span');
+          pill.className = 'cal-pill';
+          pill.style.backgroundColor = s.color || (s.type === 'complementaria' ? '#9333EA' : '#4A0D18');
+          pill.innerHTML = `<span class="cal-pill-text">${s.label || s.start}</span><span class="cal-pill-x">×</span>`;
+          pill.onclick = (e) => {
+            if (isEditMode) {
+              e.stopPropagation();
+              removeShift(s.id);
+            }
+          };
+          cell.appendChild(pill);
+        });
+
+        grid.appendChild(cell);
+      }
+
+      block.appendChild(grid);
+      return block;
+    }
+
+    function initInfiniteCalendar() {
+      const viewport = document.getElementById('calViewport');
+      viewport.innerHTML = '';
+
+      let cur = new Date(minLoadedDate.getTime());
+      while (cur <= maxLoadedDate) {
+        viewport.appendChild(buildMonthElement(cur.getFullYear(), cur.getMonth() + 1));
+        cur.setMonth(cur.getMonth() + 1);
+      }
+
+      viewport.addEventListener('scroll', onCalendarScroll, { passive: true });
+      scrollToInitialMonth(false);
+    }
+
+    function scrollToInitialMonth(smooth = true) {
+      const viewport = document.getElementById('calViewport');
+      const target = viewport.querySelector('[data-month="2026-11"]');
+      if (target) {
+        viewport.scrollTo({
+          top: target.offsetTop,
+          behavior: smooth ? 'smooth' : 'auto'
+        });
+        setActiveMonth('2026-11');
+      }
+    }
+
+    function onCalendarScroll() {
+      const viewport = document.getElementById('calViewport');
+
+      // 1. Extender hacia arriba si se acerca al principio (eterno hacia el pasado)
+      if (!isExtending && viewport.scrollTop < 180) {
+        isExtending = true;
+        const prevHeight = viewport.scrollHeight;
+        for (let i = 0; i < 3; i++) {
+          minLoadedDate.setMonth(minLoadedDate.getMonth() - 1);
+          const el = buildMonthElement(minLoadedDate.getFullYear(), minLoadedDate.getMonth() + 1);
+          viewport.insertBefore(el, viewport.firstChild);
+        }
+        const addedHeight = viewport.scrollHeight - prevHeight;
+        viewport.scrollTop += addedHeight;
+        isExtending = false;
+      }
+
+      // 2. Extender hacia abajo si se acerca al final (eterno hacia el futuro)
+      if (!isExtending && viewport.scrollTop + viewport.clientHeight > viewport.scrollHeight - 220) {
+        isExtending = true;
+        for (let i = 0; i < 3; i++) {
+          maxLoadedDate.setMonth(maxLoadedDate.getMonth() + 1);
+          const el = buildMonthElement(maxLoadedDate.getFullYear(), maxLoadedDate.getMonth() + 1);
+          viewport.appendChild(el);
+        }
+        isExtending = false;
+      }
+
+      // 3. Detectar qué mes está en el centro visual del calendario y sincronizar KPIs + tabla
+      const midLine = viewport.scrollTop + viewport.clientHeight * 0.35;
+      const blocks = viewport.querySelectorAll('.month-block');
+      for (const b of blocks) {
+        if (b.offsetTop <= midLine && (b.offsetTop + b.offsetHeight) > midLine) {
+          setActiveMonth(b.dataset.month);
+          break;
+        }
+      }
+    }
+
+    function refreshAllMonthBlocks() {
+      const viewport = document.getElementById('calViewport');
+      const savedScroll = viewport.scrollTop;
+      const blocks = Array.from(viewport.querySelectorAll('.month-block'));
+      blocks.forEach(oldBlock => {
+        const [y, m] = oldBlock.dataset.month.split('-').map(Number);
+        const fresh = buildMonthElement(y, m);
+        viewport.replaceChild(fresh, oldBlock);
+      });
+      viewport.scrollTop = savedScroll;
+    }
+
     function setEditMode(enabled) {
       isEditMode = enabled;
       document.getElementById('calCard').classList.toggle('editing', isEditMode);
@@ -1468,7 +1701,7 @@
         closeDayInspector();
         renderEditDock();
       }
-      renderCalendar();
+      refreshAllMonthBlocks();
     }
 
     function renderEditDock() {
@@ -1519,88 +1752,17 @@
     }
 
     function updateListToggleText() {
-      const monthVal = document.getElementById('monthSelect').value;
-      const count = shifts.filter(s => s.date.startsWith(monthVal)).length;
+      const count = shifts.filter(s => s.date.startsWith(activeMonthVal)).length;
       const verb = isListOpen ? 'Ocultar' : 'Ver';
-      document.getElementById('listToggleLabel').textContent = `${verb} desglose en lista (${count} ${count === 1 ? 'jornada' : 'jornadas'})`;
+      document.getElementById('listToggleLabel').textContent = `${verb} desglose en lista de ${formatMonthTitle(activeMonthVal)} (${count} ${count === 1 ? 'jornada' : 'jornadas'})`;
       document.getElementById('listToggleArrow').textContent = isListOpen ? '▴' : '▾';
-    }
-
-    function renderCalendar() {
-      const monthVal = document.getElementById('monthSelect').value;
-      const [yearStr, monthStr] = monthVal.split('-');
-      const year = Number(yearStr);
-      const month = Number(monthStr);
-
-      const monthNames = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-      document.getElementById('calTitle').textContent = `Calendario · ${monthNames[month]} ${year}`;
-
-      const grid = document.getElementById('calGrid');
-      grid.innerHTML = '';
-
-      const firstDay = new Date(year, month - 1, 1).getDay();
-      const startOffset = (firstDay + 6) % 7;
-      const daysInMonth = new Date(year, month, 0).getDate();
-
-      for (let i = 0; i < startOffset; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'cal-cell empty';
-        grid.appendChild(empty);
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dd = String(d).padStart(2, '0');
-        const isoDate = `${yearStr}-${monthStr}-${dd}`;
-        const dayOfWeek = (startOffset + d - 1) % 7;
-        const holidayName = SPAIN_HOLIDAYS[isoDate];
-
-        const cell = document.createElement('div');
-        cell.className = 'cal-cell'
-          + (dayOfWeek >= 5 ? ' weekend' : '')
-          + (holidayName ? ' holiday' : '')
-          + (!isEditMode && inspectedDate === isoDate ? ' selected-day' : '');
-
-        cell.onclick = () => handleDayClick(isoDate);
-
-        const dayHeader = document.createElement('div');
-        dayHeader.className = 'cal-day-header';
-        dayHeader.innerHTML = `<span class="cal-day-num">${d}</span>`;
-        cell.appendChild(dayHeader);
-
-        if (holidayName) {
-          const hTag = document.createElement('div');
-          hTag.className = 'cal-holiday-tag';
-          hTag.textContent = holidayName;
-          cell.appendChild(hTag);
-        }
-
-        const dayShifts = shifts
-          .filter(s => s.date === isoDate)
-          .sort((a, b) => a.start.localeCompare(b.start));
-
-        dayShifts.forEach(s => {
-          const pill = document.createElement('span');
-          pill.className = 'cal-pill';
-          pill.style.backgroundColor = s.color || (s.type === 'complementaria' ? '#9333EA' : '#4A0D18');
-          pill.innerHTML = `<span class="cal-pill-text">${s.label || s.start}</span><span class="cal-pill-x">×</span>`;
-          pill.onclick = (e) => {
-            if (isEditMode) {
-              e.stopPropagation();
-              removeShift(s.id);
-            }
-          };
-          cell.appendChild(pill);
-        });
-
-        grid.appendChild(cell);
-      }
     }
 
     function handleDayClick(isoDate) {
       if (!isEditMode) {
         inspectedDate = isoDate;
         renderDayInspector();
-        renderCalendar();
+        refreshAllMonthBlocks();
         return;
       }
 
@@ -1617,7 +1779,7 @@
         return;
       }
 
-      const holidayName = SPAIN_HOLIDAYS[isoDate];
+      const holidayName = getHolidayName(isoDate);
       if (holidayName) {
         const ok = confirm(`El ${formatDateES(isoDate)} es festivo (${holidayName}).\n¿Confirmas que deseas registrar un turno en este día festivo?`);
         if (!ok) return;
@@ -1643,7 +1805,7 @@
         return;
       }
       box.classList.add('open');
-      const holidayName = SPAIN_HOLIDAYS[inspectedDate];
+      const holidayName = getHolidayName(inspectedDate);
       document.getElementById('inspectorTitle').textContent = holidayName
         ? `${formatDateES(inspectedDate)} · Festivo (${holidayName})`
         : `${formatDateES(inspectedDate)}`;
@@ -1690,15 +1852,7 @@
     function closeDayInspector() {
       inspectedDate = null;
       document.getElementById('dayInspector').classList.remove('open');
-      renderCalendar();
-    }
-
-    function onMonthChange() {
-      const monthVal = document.getElementById('monthSelect').value;
-      document.getElementById('inDate').value = `${monthVal}-01`;
-      closeDayInspector();
-      invalidateSeal();
-      renderAll();
+      refreshAllMonthBlocks();
     }
 
     function toggleManualBox() {
@@ -1795,12 +1949,11 @@
     function renderShiftsTable() {
       const tbody = document.getElementById('shiftsBody');
       tbody.innerHTML = '';
-      const monthVal = document.getElementById('monthSelect').value;
 
       let ord = 0, comp = 0, extra = 0;
 
       const monthShifts = shifts
-        .filter(s => s.date.startsWith(monthVal))
+        .filter(s => s.date.startsWith(activeMonthVal))
         .sort((a, b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
 
       monthShifts.forEach(s => {
@@ -1847,7 +2000,7 @@
         return;
       }
 
-      const holidayName = SPAIN_HOLIDAYS[date];
+      const holidayName = getHolidayName(date);
       if (holidayName) {
         const ok = confirm(`El ${formatDateES(date)} es festivo (${holidayName}).\n¿Confirmas que deseas registrar un turno en este día festivo?`);
         if (!ok) return;
@@ -1878,7 +2031,7 @@
 
     function renderAll() {
       if (isEditMode) renderEditDock();
-      renderCalendar();
+      refreshAllMonthBlocks();
       renderDayInspector();
       renderShiftsTable();
     }
@@ -1970,15 +2123,14 @@
       signatureDataUrl = canvas.toDataURL('image/png');
       renderShiftsTable();
 
-      const monthVal = document.getElementById('monthSelect').value;
-      const monthShifts = shifts.filter(s => s.date.startsWith(monthVal));
+      const monthShifts = shifts.filter(s => s.date.startsWith(activeMonthVal));
 
       const timestamp = new Date().toISOString();
       const payload = JSON.stringify({
         empresa: 'Amor GmbH',
         empleado: 'Carlos Mendoza Navarro',
         centro: 'El Corte Inglés Madrid',
-        periodo: monthVal,
+        periodo: activeMonthVal,
         timestampUTC: timestamp,
         jornadas: monthShifts
       });
@@ -1986,12 +2138,13 @@
       const hash = await sha256(payload);
 
       document.getElementById('certMeta').innerHTML =
-        `<strong>Firmante:</strong> Carlos Mendoza Navarro · <strong>Sello de tiempo (UTC):</strong> ${timestamp}`;
+        `<strong>Firmante:</strong> Carlos Mendoza Navarro · <strong>Periodo:</strong> ${formatMonthTitle(activeMonthVal)} · <strong>UTC:</strong> ${timestamp}`;
       document.getElementById('certHash').textContent = `SHA-256: ${hash}`;
       document.getElementById('certBox').classList.add('visible');
     }
 
-    renderAll();
+    initInfiniteCalendar();
+    renderShiftsTable();
   </script>
 </body>
 </html>
