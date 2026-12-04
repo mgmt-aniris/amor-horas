@@ -396,7 +396,7 @@
       margin-right: 4px;
     }
 
-    /* Day Inspector Card (Read-Only + Add Shift Shortcut) */
+    /* Day Inspector Card */
     .day-inspector {
       display: none;
       margin-top: 12px;
@@ -474,7 +474,7 @@
       background: rgba(255, 255, 255, 0.2);
     }
 
-    /* Floating Pencil Edit Button (Bottom Right of Calendar) */
+    /* Floating Pencil Edit Button */
     .cal-footer-bar {
       margin-top: 12px;
       display: flex;
@@ -724,7 +724,7 @@
       margin-top: 2px;
     }
 
-    /* Modal for Managing Shift Templates */
+    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -846,7 +846,7 @@
       line-height: 1.2;
     }
 
-    /* Collapsible List Toggle — Botón grande y bien legible */
+    /* Collapsible List Toggle — Botón grande y legible */
     .list-accordion-btn {
       width: 100%;
       background: var(--bg-card);
@@ -887,7 +887,7 @@
       display: block;
     }
 
-    /* Lista en 2 líneas por jornada en pantalla (letra grande + cero scroll horizontal) */
+    /* Lista en 2 líneas por jornada en pantalla */
     .shift-cards-list {
       display: flex;
       flex-direction: column;
@@ -991,11 +991,6 @@
 
     .btn-del:hover {
       color: var(--burgundy);
-    }
-
-    /* Tabla oficial oculta en móvil (se activa solo al imprimir PDF oficial) */
-    .print-only-table {
-      display: none;
     }
 
     /* Buttons */
@@ -1142,63 +1137,177 @@
       border: 1px solid #CBE7D5;
     }
 
-    /* Print Styles: en PDF oficial imprime la tabla formal de columnas */
+    /* =====================================================================
+       PLANTILLA OFICIAL A4 PARA IMPRESIÓN / PDF (CALCADA A LA DE GESTORÍA)
+       ===================================================================== */
+    .official-a4-sheet {
+      display: none;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+
     @media print {
       body {
-        background: #FFFFFF;
-        padding: 0;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: #000000 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
       }
-      .top-bar, .no-print, .btn-del, .list-accordion-btn, .edit-dock, .shift-cards-list {
+
+      .top-bar, header, main, .edit-dock, .modal-backdrop {
         display: none !important;
       }
-      .list-card {
+
+      .official-a4-sheet {
         display: block !important;
+        width: 100%;
+        color: #000000;
       }
-      .print-only-table {
-        display: table !important;
+
+      .a4-title {
+        text-align: center;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: 0.01em;
+      }
+
+      .a4-meta-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 12px;
+        margin-bottom: 8px;
+        font-size: 9.5px;
       }
-      .print-only-table th {
-        text-align: left;
-        font-size: 10px;
+
+      .a4-meta-table td {
+        border: 1px solid #222222;
+        padding: 3px 6px;
+        height: 18px;
+      }
+
+      .a4-meta-label {
+        background-color: #D9D9D9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 600;
+        width: 15%;
+      }
+
+      .a4-meta-val {
+        width: 35%;
+        font-weight: 500;
+      }
+
+      .a4-days-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.5px;
+      }
+
+      .a4-days-table th {
+        background-color: #D9D9D9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border: 1px solid #222222;
+        padding: 4px 4px;
+        text-align: center;
+        font-size: 8.5px;
         font-weight: 700;
-        text-transform: uppercase;
-        color: #444;
-        padding: 8px 6px;
-        border-bottom: 1.5px solid #000;
+        line-height: 1.15;
       }
-      .print-only-table td {
-        padding: 8px 6px;
-        border-bottom: 1px solid #DDD;
+
+      .a4-days-table td {
+        border: 1px solid #222222;
+        padding: 1.5px 5px;
+        height: 19.5px;
+        text-align: center;
+        vertical-align: middle;
       }
-      header {
-        position: static;
-        border-bottom: 2px solid #000;
-        padding: 10px 0;
+
+      .a4-days-table td.col-date {
+        text-align: right;
+        padding-right: 8px;
+        width: 13%;
+        font-variant-numeric: tabular-nums;
       }
-      main {
-        margin-top: 12px;
-        max-width: 100%;
-        padding: 0;
+
+      .a4-days-table td.col-time {
+        width: 15%;
+        font-variant-numeric: tabular-nums;
       }
-      .card {
-        border: 1px solid #CCC;
-        box-shadow: none;
-        break-inside: avoid;
+
+      .a4-days-table td.col-hours {
+        width: 14%;
+        font-weight: 600;
       }
-      .kpi-box.highlight {
-        background: #F2ECE6 !important;
-        color: #000 !important;
+
+      .a4-days-table td.col-sig {
+        width: 29%;
+        padding: 1px 4px;
+      }
+
+      .a4-sig-img {
+        height: 16px;
+        max-width: 95px;
+        object-fit: contain;
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      .a4-totals-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 6px;
+        font-size: 10px;
+      }
+
+      .a4-totals-table td {
+        padding: 3px 5px;
+      }
+
+      .a4-total-label {
+        background-color: #D9D9D9 !important;
         -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border: 1px solid #222222;
+        font-weight: 700;
+        width: 24%;
       }
-      .kpi-box.highlight .kpi-label {
-        color: #444 !important;
+
+      .a4-total-box {
+        border: 1px solid #222222;
+        text-align: center;
+        font-weight: 700;
+        width: 14%;
       }
-      .cert-box.visible {
-        display: block !important;
-        -webkit-print-color-adjust: exact;
+
+      .a4-signoff-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-top: 10px;
+        font-size: 10px;
+      }
+
+      .a4-signoff-left, .a4-signoff-right {
+        width: 48%;
+      }
+
+      .a4-signoff-caption {
+        margin-top: 6px;
+        font-size: 9.5px;
+      }
+
+      .a4-worker-final-sig {
+        height: 36px;
+        max-width: 150px;
+        object-fit: contain;
+        display: block;
+        margin-top: 4px;
       }
     }
   </style>
@@ -1226,20 +1335,20 @@
     <section class="card">
       <div class="card-title">
         <span>Ficha del Empleado</span>
-        <span style="font-size: 12px; font-weight: 500; color: var(--burgundy);">Contrato Indefinido · 16h/sem</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openPdfDataModal()">✎ Datos PDF</button>
       </div>
       <div class="meta-grid">
         <div class="meta-item">
           <label>Trabajador/a</label>
-          <span>Carlos Mendoza Navarro</span>
+          <span id="uiWorkerName">Carlos Mendoza Navarro</span>
         </div>
         <div class="meta-item">
           <label>Centro de Trabajo</label>
-          <span>El Corte Inglés · Madrid</span>
+          <span id="uiWorkCenter">El Corte Inglés · Madrid</span>
         </div>
         <div class="meta-item">
           <label>Empresa / Gestoría</label>
-          <span>Amor GmbH · Abacus Accounting</span>
+          <span id="uiCompany">Amor GmbH</span>
         </div>
         <div class="meta-item">
           <label>Periodo Activo</label>
@@ -1278,7 +1387,7 @@
         <div>Dom</div>
       </div>
 
-      <!-- Cuadrícula mensual única (admite swipe horizontal izquierda/derecha) -->
+      <!-- Cuadrícula mensual única -->
       <div class="cal-grid" id="calGrid"></div>
 
       <div class="cal-legend">
@@ -1286,7 +1395,7 @@
         <span>Usa ‹ › o desliza ← →</span>
       </div>
 
-      <!-- Visor rápido del día (solo lectura + acceso directo a añadir turno) -->
+      <!-- Visor rápido del día -->
       <div class="day-inspector" id="dayInspector">
         <div class="day-inspector-head">
           <span id="inspectorTitle">Detalle del día</span>
@@ -1298,7 +1407,7 @@
         </div>
       </div>
 
-      <!-- Pie del calendario: enlace horario puntual + lápiz flotante de edición -->
+      <!-- Pie del calendario -->
       <div class="cal-footer-bar">
         <button type="button" class="link-btn" onclick="toggleManualBox()">+ Registrar jornada puntual / fuera de plantilla</button>
         <button type="button" class="fab-edit" title="Editar turnos en calendario" onclick="setEditMode(true)">
@@ -1376,7 +1485,7 @@
       </div>
     </section>
 
-    <!-- 4. Desplegable del Listado Resumen Mensual (tarjetas de 2 líneas en móvil + tabla al imprimir PDF) -->
+    <!-- 4. Desplegable del Listado Resumen Mensual -->
     <button type="button" class="list-accordion-btn no-print" id="listToggleBtn" onclick="toggleListCard()">
       <span id="listToggleLabel">Ver desglose · Noviembre 2026 (9)</span>
       <span class="list-accordion-arrow" id="listToggleArrow">▾</span>
@@ -1386,33 +1495,16 @@
       <div class="card-title">
         <span id="listTableTitle">Resumen Mensual · Noviembre 2026</span>
       </div>
-
-      <!-- Vista en pantalla: bloques limpios de 2 líneas sin scroll horizontal -->
       <div class="shift-cards-list" id="shiftCardsList"></div>
-
-      <!-- Vista para PDF oficial / impresión: tabla formal completa -->
-      <table class="print-only-table">
-        <thead>
-          <tr>
-            <th>Fecha</th>
-            <th>Entrada</th>
-            <th>Salida</th>
-            <th>Duración</th>
-            <th>Modalidad</th>
-            <th>Firma Trabajador</th>
-          </tr>
-        </thead>
-        <tbody id="shiftsPrintBody"></tbody>
-      </table>
     </section>
 
-    <!-- 5. Módulo de Firma Electrónica Avanzada -->
+    <!-- 5. Módulo de Firma Electrónica Avanzada y Exportación PDF Oficial -->
     <section class="card no-print">
       <div class="card-title">
-        <span>Validación y Firma Electrónica del Trabajador</span>
+        <span>Validación y Exportación PDF Oficial</span>
       </div>
       <p style="font-size: 13px; color: var(--ink-muted);">
-        Dibuja tu rúbrica en el recuadro para estamparla en todas las jornadas registradas del mes activo y generar la huella criptográfica inalterable (SHA-256).
+        Dibuja tu rúbrica en el recuadro para estamparla en la hoja mensual oficial (o imprime directamente el parte relleno para firmarlo a mano).
       </p>
 
       <div class="sig-container">
@@ -1422,29 +1514,36 @@
 
       <div class="sig-actions">
         <button type="button" class="btn btn-outline" onclick="clearSignature()">Borrar firma</button>
-        <span style="font-size: 11px; color: var(--ink-muted);">Trazo biométrico + Timestamp UTC</span>
+        <span style="font-size: 11px; color: var(--ink-muted);">Art. 34.9 ET · Hoja A4 Oficial</span>
       </div>
 
       <label class="legal-check">
         <input type="checkbox" id="legalCheck" checked />
-        <span>Declaro que las horas ordinarias, complementarias y extraordinarias reflejadas corresponden fielmente a mi jornada efectiva realizada y consiento su sellado electrónico conforme al art. 34.9 del Estatuto de los Trabajadores y el Reglamento (UE) 910/2014 (eIDAS).</span>
+        <span>Declaro que las horas reflejadas corresponden fielmente a mi jornada efectiva realizada conforme al art. 34.9 del Estatuto de los Trabajadores.</span>
       </label>
 
-      <button type="button" class="btn btn-gold" onclick="signAndSeal()">
-        Validar Mes y Generar Sello Legal SHA-256
-      </button>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" class="btn btn-gold" onclick="signAndSeal()">
+          Validar Mes y Estampar Firma
+        </button>
+        <button type="button" class="btn btn-primary" style="width: 100%; height: 46px;" onclick="printOfficialSheet()">
+          Imprimir / Guardar PDF Oficial (Formato Gestoría)
+        </button>
+      </div>
 
       <!-- Certificado digital generado -->
       <div class="cert-box" id="certBox">
-        <div class="cert-title">✓ Parte mensual firmado y sellado criptográficamente</div>
+        <div class="cert-title">✓ Parte mensual validado con firma digital</div>
         <div style="font-size: 12px;" id="certMeta"></div>
         <div class="hash-code" id="certHash"></div>
-        <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-primary" onclick="window.print()">Descargar / Imprimir PDF Oficial</button>
-        </div>
       </div>
     </section>
   </main>
+
+  <!-- =====================================================================
+       HOJA OFICIAL A4 PARA IMPRESIÓN / GUARDAR COMO PDF (CALCADA A GESTORÍA)
+       ===================================================================== -->
+  <section class="official-a4-sheet" id="officialA4Sheet"></section>
 
   <!-- Barra flotante inferior de Modo Edición -->
   <div class="edit-dock no-print" id="editDock">
@@ -1521,9 +1620,112 @@
     </div>
   </div>
 
+  <!-- Modal Datos de Cabecera para el PDF Oficial -->
+  <div class="modal-backdrop" id="pdfDataModal" onclick="if(event.target===this) closePdfDataModal()">
+    <div class="modal-sheet">
+      <div class="card-title">
+        <span>Datos para el PDF Oficial</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closePdfDataModal()">Cerrar ✕</button>
+      </div>
+      <p style="font-size: 12px; color: var(--ink-muted); margin-bottom: 12px;">
+        Estos datos se guardan solo en tu navegador y rellenan las casillas superiores de la hoja oficial al imprimir.
+      </p>
+      <div class="form-grid">
+        <div class="field" style="grid-column: span 2;">
+          <label>Empresa</label>
+          <input type="text" id="cfgEmpresa" placeholder="Ej. Amor GmbH Sucursal en España" />
+        </div>
+        <div class="field">
+          <label>CIF</label>
+          <input type="text" id="cfgCif" placeholder="Ej. W0000000X" />
+        </div>
+        <div class="field">
+          <label>CCC (Seguridad Social)</label>
+          <input type="text" id="cfgCcc" placeholder="Ej. 28/000000000" />
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label>Centro de Trabajo</label>
+          <input type="text" id="cfgCentro" placeholder="Ej. El Corte Inglés" />
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label>Trabajador/a</label>
+          <input type="text" id="cfgTrabajador" placeholder="Nombre y apellidos" />
+        </div>
+        <div class="field">
+          <label>NIF / NIE</label>
+          <input type="text" id="cfgNif" placeholder="Ej. 00000000X" />
+        </div>
+        <div class="field">
+          <label>Nº Afiliación SS</label>
+          <input type="text" id="cfgNaf" placeholder="Ej. 00/0000000000" />
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label>Localidad (pie de firma)</label>
+          <input type="text" id="cfgCiudad" placeholder="Ej. Salamanca / Madrid" />
+        </div>
+        <div class="form-submit">
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="savePdfMeta()">Guardar Datos del PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const MONTH_NAMES = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const WEEKDAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+    // Datos de cabecera del PDF guardados localmente
+    const DEFAULT_PDF_META = {
+      empresa: 'Amor GmbH Sucursal en España',
+      cif: '',
+      centro: 'El Corte Inglés',
+      ccc: '',
+      trabajador: 'Carlos Mendoza Navarro',
+      nif: '',
+      naf: '',
+      ciudad: 'Madrid'
+    };
+
+    let pdfMeta = JSON.parse(localStorage.getItem('amor_pdf_meta') || 'null') || DEFAULT_PDF_META;
+
+    function applyPdfMetaToUI() {
+      document.getElementById('uiWorkerName').textContent = pdfMeta.trabajador || '—';
+      document.getElementById('uiWorkCenter').textContent = pdfMeta.centro || '—';
+      document.getElementById('uiCompany').textContent = pdfMeta.empresa || '—';
+    }
+
+    function openPdfDataModal() {
+      document.getElementById('cfgEmpresa').value = pdfMeta.empresa || '';
+      document.getElementById('cfgCif').value = pdfMeta.cif || '';
+      document.getElementById('cfgCentro').value = pdfMeta.centro || '';
+      document.getElementById('cfgCcc').value = pdfMeta.ccc || '';
+      document.getElementById('cfgTrabajador').value = pdfMeta.trabajador || '';
+      document.getElementById('cfgNif').value = pdfMeta.nif || '';
+      document.getElementById('cfgNaf').value = pdfMeta.naf || '';
+      document.getElementById('cfgCiudad').value = pdfMeta.ciudad || '';
+      document.getElementById('pdfDataModal').classList.add('open');
+    }
+
+    function closePdfDataModal() {
+      document.getElementById('pdfDataModal').classList.remove('open');
+    }
+
+    function savePdfMeta() {
+      pdfMeta = {
+        empresa: document.getElementById('cfgEmpresa').value.trim(),
+        cif: document.getElementById('cfgCif').value.trim(),
+        centro: document.getElementById('cfgCentro').value.trim(),
+        ccc: document.getElementById('cfgCcc').value.trim(),
+        trabajador: document.getElementById('cfgTrabajador').value.trim(),
+        nif: document.getElementById('cfgNif').value.trim(),
+        naf: document.getElementById('cfgNaf').value.trim(),
+        ciudad: document.getElementById('cfgCiudad').value.trim()
+      };
+      localStorage.setItem('amor_pdf_meta', JSON.stringify(pdfMeta));
+      applyPdfMetaToUI();
+      buildOfficialA4Sheet();
+      closePdfDataModal();
+    }
 
     // Únicamente festivos nacionales oficiales en España
     const NATIONAL_SPAIN_HOLIDAYS = {
@@ -1975,6 +2177,11 @@
       return `${d}/${m}/${y}`;
     }
 
+    function formatDateShortYear(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y.slice(2)}`;
+    }
+
     function formatDateWithDay(iso) {
       const [y, m, d] = iso.split('-').map(Number);
       const dayName = WEEKDAY_NAMES[new Date(y, m - 1, d).getDay()];
@@ -1983,9 +2190,7 @@
 
     function renderShiftsList() {
       const cardsWrap = document.getElementById('shiftCardsList');
-      const printBody = document.getElementById('shiftsPrintBody');
       cardsWrap.innerHTML = '';
-      printBody.innerHTML = '';
 
       const monthVal = getActiveMonthVal();
       let ord = 0, comp = 0, extra = 0;
@@ -2012,7 +2217,6 @@
           ? `<img src="${signatureDataUrl}" alt="Firma" class="sig-mini" />`
           : `<span class="sig-pending">Pendiente de firma</span>`;
 
-        // 1. Tarjeta de 2 líneas para móvil (letra grande, sin scroll lateral)
         const card = document.createElement('div');
         card.className = 'shift-row-card';
         card.innerHTML = `
@@ -2029,18 +2233,6 @@
           </div>
         `;
         cardsWrap.appendChild(card);
-
-        // 2. Fila de tabla formal para impresión / PDF oficial
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><strong>${formatDateES(s.date)}</strong></td>
-          <td>${s.start}</td>
-          <td>${s.end}</td>
-          <td>${h} h</td>
-          <td>${tagLabel}</td>
-          <td>${sigHtml}</td>
-        `;
-        printBody.appendChild(tr);
       });
 
       document.getElementById('kpiOrd').textContent = `${ord}h`;
@@ -2048,6 +2240,157 @@
       document.getElementById('kpiExtra').textContent = `${extra}h`;
       document.getElementById('kpiTotal').textContent = `${ord + comp + extra}h`;
       updateListToggleText();
+      buildOfficialA4Sheet();
+    }
+
+    // Genera la hoja A4 oficial con las 30/31 filas del mes calcada a la de la gestoría
+    function buildOfficialA4Sheet() {
+      const sheet = document.getElementById('officialA4Sheet');
+      const monthStr = String(viewMonth).padStart(2, '0');
+      const monthVal = getActiveMonthVal();
+      const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+      const monthUpper = `${MONTH_NAMES[viewMonth].toUpperCase()} ${viewYear}`;
+      const lastDayFormatted = `${String(daysInMonth).padStart(2, '0')}/${monthStr}/${viewYear}`;
+
+      const monthShifts = shifts
+        .filter(s => s.date.startsWith(monthVal))
+        .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+
+      let totalOrd = 0;
+      let totalExtraComp = 0;
+
+      // Construir filas del día 01 al último día del mes
+      let rowsHtml = '';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dd = String(d).padStart(2, '0');
+        const isoDate = `${viewYear}-${monthStr}-${dd}`;
+        const dateLabel = formatDateShortYear(isoDate);
+
+        const dayItems = monthShifts.filter(s => s.date === isoDate);
+
+        if (dayItems.length === 0) {
+          rowsHtml += `
+            <tr>
+              <td class="col-date">${dateLabel}</td>
+              <td class="col-time"></td>
+              <td class="col-time"></td>
+              <td class="col-hours"></td>
+              <td class="col-hours"></td>
+              <td class="col-sig"></td>
+            </tr>
+          `;
+        } else {
+          // Si hay 1 o más turnos en ese día, los reflejamos cronológicamente
+          const firstStart = dayItems[0].start;
+          const lastEnd = dayItems[dayItems.length - 1].end;
+          let dayOrd = 0;
+          let dayExtra = 0;
+
+          dayItems.forEach(item => {
+            const h = calcHours(item.start, item.end);
+            if (item.type === 'ordinaria') {
+              dayOrd += h;
+              totalOrd += h;
+            } else {
+              dayExtra += h;
+              totalExtraComp += h;
+            }
+          });
+
+          const sigCell = signatureDataUrl
+            ? `<img src="${signatureDataUrl}" alt="Firma" class="a4-sig-img" />`
+            : '';
+
+          rowsHtml += `
+            <tr>
+              <td class="col-date">${dateLabel}</td>
+              <td class="col-time">${firstStart}</td>
+              <td class="col-time">${lastEnd}</td>
+              <td class="col-hours">${dayOrd > 0 ? dayOrd : ''}</td>
+              <td class="col-hours">${dayExtra > 0 ? dayExtra : ''}</td>
+              <td class="col-sig">${sigCell}</td>
+            </tr>
+          `;
+        }
+      }
+
+      const finalWorkerSigHtml = signatureDataUrl
+        ? `<img src="${signatureDataUrl}" alt="Firma Trabajador" class="a4-worker-final-sig" />`
+        : '';
+
+      sheet.innerHTML = `
+        <div class="a4-title">Listado Resumen mensual del registro de jornada</div>
+
+        <table class="a4-meta-table">
+          <tr>
+            <td class="a4-meta-label">Empresa</td>
+            <td class="a4-meta-val">${pdfMeta.empresa || ''}</td>
+            <td class="a4-meta-label">Trabajador</td>
+            <td class="a4-meta-val">${pdfMeta.trabajador || ''}</td>
+          </tr>
+          <tr>
+            <td class="a4-meta-label">CIF</td>
+            <td class="a4-meta-val">${pdfMeta.cif || ''}</td>
+            <td class="a4-meta-label">NIF</td>
+            <td class="a4-meta-val">${pdfMeta.nif || ''}</td>
+          </tr>
+          <tr>
+            <td class="a4-meta-label">Centro Trabajo</td>
+            <td class="a4-meta-val">${pdfMeta.centro || ''}</td>
+            <td class="a4-meta-label">Nº Afiliación</td>
+            <td class="a4-meta-val">${pdfMeta.naf || ''}</td>
+          </tr>
+          <tr>
+            <td class="a4-meta-label">CCC</td>
+            <td class="a4-meta-val">${pdfMeta.ccc || ''}</td>
+            <td class="a4-meta-label">Mes y año</td>
+            <td class="a4-meta-val"><strong>${monthUpper}</strong></td>
+          </tr>
+        </table>
+
+        <table class="a4-days-table">
+          <thead>
+            <tr>
+              <th>FECHA</th>
+              <th>HORA ENTRADA</th>
+              <th>HORA SALIDA</th>
+              <th>HORAS<br>ORDINARIAS</th>
+              <th>HORAS EXTRAS</th>
+              <th>FIRMA DEL TRABAJADOR</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+
+        <table class="a4-totals-table">
+          <tr>
+            <td class="a4-total-label">TOTAL HORAS</td>
+            <td style="width: 19%;"></td>
+            <td class="a4-total-box">${totalOrd > 0 ? totalOrd : '0'}</td>
+            <td class="a4-total-box">${totalExtraComp > 0 ? totalExtraComp : ''}</td>
+            <td style="width: 29%;"></td>
+          </tr>
+        </table>
+
+        <div class="a4-signoff-row">
+          <div class="a4-signoff-left">
+            <div>En <strong>${pdfMeta.ciudad || '________________'}</strong></div>
+            <div class="a4-signoff-caption">Firma Empresa:</div>
+          </div>
+          <div class="a4-signoff-right">
+            <div>a fecha <strong>${lastDayFormatted}</strong></div>
+            <div class="a4-signoff-caption">Firma del Trabajador:</div>
+            ${finalWorkerSigHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function printOfficialSheet() {
+      buildOfficialA4Sheet();
+      window.print();
     }
 
     function addManualShift() {
@@ -2096,6 +2439,7 @@
     }
 
     function renderAll() {
+      applyPdfMetaToUI();
       if (isEditMode) renderEditDock();
       renderCalendar();
       renderDayInspector();
@@ -2196,9 +2540,9 @@
 
       const timestamp = new Date().toISOString();
       const payload = JSON.stringify({
-        empresa: 'Amor GmbH',
-        empleado: 'Carlos Mendoza Navarro',
-        centro: 'El Corte Inglés Madrid',
+        empresa: pdfMeta.empresa,
+        empleado: pdfMeta.trabajador,
+        centro: pdfMeta.centro,
         periodo: monthVal,
         timestampUTC: timestamp,
         jornadas: monthShifts
@@ -2207,7 +2551,7 @@
       const hash = await sha256(payload);
 
       document.getElementById('certMeta').innerHTML =
-        `<strong>Firmante:</strong> Carlos Mendoza Navarro · <strong>Periodo:</strong> ${formatMonthTitle(viewYear, viewMonth)} · <strong>UTC:</strong> ${timestamp}`;
+        `<strong>Firmante:</strong> ${pdfMeta.trabajador} · <strong>Periodo:</strong> ${formatMonthTitle(viewYear, viewMonth)} · <strong>UTC:</strong> ${timestamp}`;
       document.getElementById('certHash').textContent = `SHA-256: ${hash}`;
       document.getElementById('certBox').classList.add('visible');
     }
