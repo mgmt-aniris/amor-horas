@@ -1922,9 +1922,10 @@
 
       let ord = 0, comp = 0, extra = 0;
 
+      // Orden cronológico ascendente: del primer día del mes al último
       const monthShifts = shifts
         .filter(s => s.date.startsWith(monthVal))
-        .sort((a, b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
+        .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 
       monthShifts.forEach(s => {
         const h = calcHours(s.start, s.end);
@@ -2100,7 +2101,9 @@
       renderShiftsTable();
 
       const monthVal = getActiveMonthVal();
-      const monthShifts = shifts.filter(s => s.date.startsWith(monthVal));
+      const monthShifts = shifts
+        .filter(s => s.date.startsWith(monthVal))
+        .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 
       const timestamp = new Date().toISOString();
       const payload = JSON.stringify({
