@@ -21,6 +21,8 @@
       --border: #E5DDD5;
       --success: #1E5E3A;
       --success-bg: #EBF5EF;
+      --holiday-bg: #FDF2F4;
+      --holiday-text: #9F1239;
       --radius: 10px;
     }
 
@@ -219,7 +221,7 @@
     }
 
     .cal-cell {
-      min-height: 76px;
+      min-height: 78px;
       border-right: 1px solid #EFEAE4;
       border-bottom: 1px solid #EFEAE4;
       padding: 4px 3px;
@@ -242,21 +244,44 @@
       cursor: default;
     }
 
+    .cal-cell.holiday {
+      background: var(--holiday-bg);
+    }
+
     .cal-cell.selected-day {
-      background: #FDF8F3;
       box-shadow: inset 0 0 0 1.5px var(--gold);
+    }
+
+    .cal-day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      padding: 0 2px;
     }
 
     .cal-day-num {
       font-size: 11px;
       font-weight: 600;
       color: var(--ink-muted);
-      padding-left: 2px;
       line-height: 1.2;
     }
 
-    .cal-cell.weekend .cal-day-num {
-      color: var(--burgundy);
+    .cal-cell.weekend .cal-day-num,
+    .cal-cell.holiday .cal-day-num {
+      color: var(--holiday-text);
+      font-weight: 700;
+    }
+
+    .cal-holiday-tag {
+      font-size: 8px;
+      font-weight: 600;
+      color: var(--holiday-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.2;
+      padding-left: 2px;
     }
 
     .cal-pill {
@@ -289,6 +314,24 @@
 
     .cal-card.editing .cal-pill-x {
       display: inline;
+    }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .legend-dot-holiday {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--holiday-bg);
+      border: 1px solid #FBCFE8;
+      display: inline-block;
     }
 
     /* Day Inspector Card (Read-Only + Add Shift Shortcut, Supershift Style) */
@@ -1086,12 +1129,13 @@
           <select id="monthSelect" onchange="onMonthChange()">
             <option value="2026-11" selected>Noviembre 2026</option>
             <option value="2026-12">Diciembre 2026</option>
+            <option value="2027-01">Enero 2027</option>
           </select>
         </div>
       </div>
     </section>
 
-    <!-- 2. Calendario con Modo Edición protegido (estilo Supershift) -->
+    <!-- 2. Calendario con Modo Edición protegido + Festivos España -->
     <section class="card cal-card no-print" id="calCard">
       <div class="card-title">
         <span id="calTitle">Calendario · Noviembre 2026</span>
@@ -1114,6 +1158,10 @@
         <div>Dom</div>
       </div>
       <div class="cal-grid" id="calGrid"></div>
+
+      <div class="cal-legend">
+        <span><i class="legend-dot-holiday"></i> Festivo nacional / autonómico</span>
+      </div>
 
       <!-- Visor rápido del día (solo lectura + acceso directo a añadir turno, sin botón de borrar) -->
       <div class="day-inspector" id="dayInspector">
@@ -1349,6 +1397,18 @@
   </div>
 
   <script>
+    // Festivos oficiales en España (Nacionales + Madrid)
+    const SPAIN_HOLIDAYS = {
+      '2026-11-01': 'Todos los Santos',
+      '2026-11-02': 'Traslado Santos',
+      '2026-11-09': 'La Almudena',
+      '2026-12-06': 'Constitución',
+      '2026-12-08': 'Inmaculada',
+      '2026-12-25': 'Navidad',
+      '2027-01-01': 'Año Nuevo',
+      '2027-01-06': 'Reyes Magos'
+    };
+
     const PALETTE = ['#4A0D18', '#2563EB', '#16A34A', '#D97706', '#9333EA', '#0D9488'];
     let selectedSwatch = PALETTE[0];
 
@@ -1492,18 +1552,27 @@
         const dd = String(d).padStart(2, '0');
         const isoDate = `${yearStr}-${monthStr}-${dd}`;
         const dayOfWeek = (startOffset + d - 1) % 7;
+        const holidayName = SPAIN_HOLIDAYS[isoDate];
 
         const cell = document.createElement('div');
         cell.className = 'cal-cell'
           + (dayOfWeek >= 5 ? ' weekend' : '')
+          + (holidayName ? ' holiday' : '')
           + (!isEditMode && inspectedDate === isoDate ? ' selected-day' : '');
 
         cell.onclick = () => handleDayClick(isoDate);
 
-        const num = document.createElement('div');
-        num.className = 'cal-day-num';
-        num.textContent = d;
-        cell.appendChild(num);
+        const dayHeader = document.createElement('div');
+        dayHeader.className = 'cal-day-header';
+        dayHeader.innerHTML = `<span class="cal-day-num">${d}</span>`;
+        cell.appendChild(dayHeader);
+
+        if (holidayName) {
+          const hTag = document.createElement('div');
+          hTag.className = 'cal-holiday-tag';
+          hTag.textContent = holidayName;
+          cell.appendChild(hTag);
+        }
 
         const dayShifts = shifts
           .filter(s => s.date === isoDate)
@@ -1548,6 +1617,12 @@
         return;
       }
 
+      const holidayName = SPAIN_HOLIDAYS[isoDate];
+      if (holidayName) {
+        const ok = confirm(`El ${formatDateES(isoDate)} es festivo (${holidayName}).\n¿Confirmas que deseas registrar un turno en este día festivo?`);
+        if (!ok) return;
+      }
+
       shifts.push({
         id: Date.now() + Math.random(),
         date: isoDate,
@@ -1568,7 +1643,11 @@
         return;
       }
       box.classList.add('open');
-      document.getElementById('inspectorTitle').textContent = `${formatDateES(inspectedDate)}`;
+      const holidayName = SPAIN_HOLIDAYS[inspectedDate];
+      document.getElementById('inspectorTitle').textContent = holidayName
+        ? `${formatDateES(inspectedDate)} · Festivo (${holidayName})`
+        : `${formatDateES(inspectedDate)}`;
+
       const body = document.getElementById('inspectorBody');
       body.innerHTML = '';
 
@@ -1577,7 +1656,7 @@
         .sort((a, b) => a.start.localeCompare(b.start));
 
       if (dayShifts.length === 0) {
-        body.innerHTML = `<div style="font-size:12px; color:#A8A29E; padding:4px 0;">Sin turnos registrados este día.</div>`;
+        body.innerHTML = `<div style="font-size:12px; color:#A8A29E; padding:4px 0;">${holidayName ? 'Día festivo sin actividad registrada.' : 'Sin turnos registrados este día.'}</div>`;
         return;
       }
 
@@ -1766,6 +1845,12 @@
       if (!date) {
         alert('Por favor, selecciona una fecha.');
         return;
+      }
+
+      const holidayName = SPAIN_HOLIDAYS[date];
+      if (holidayName) {
+        const ok = confirm(`El ${formatDateES(date)} es festivo (${holidayName}).\n¿Confirmas que deseas registrar un turno en este día festivo?`);
+        if (!ok) return;
       }
 
       shifts.push({
