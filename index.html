@@ -846,35 +846,130 @@
       line-height: 1.2;
     }
 
-    /* Collapsible List Toggle */
+    /* Collapsible List Toggle — Texto más grande y legible */
     .list-accordion-btn {
       width: 100%;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px 16px;
+      padding: 15px 18px;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--ink);
+      text-align: left;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(26, 26, 26, 0.02);
+      box-shadow: 0 2px 8px rgba(26, 26, 26, 0.03);
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .list-accordion-btn:hover {
       background: var(--bg-sand);
+      border-color: var(--gold);
+    }
+
+    .list-accordion-arrow {
+      font-size: 18px;
+      color: var(--burgundy);
+      flex-shrink: 0;
     }
 
     .list-card {
       display: none;
+      padding: 16px 14px;
     }
 
     .list-card.open {
       display: block;
+    }
+
+    /* Compact Table (encaja en pantalla móvil sin scroll lateral) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 7px 4px;
+      border-bottom: 1px solid #F1ECE7;
+      vertical-align: middle;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .tag-ord {
+      background: #F2ECE6;
+      color: #4A433D;
+    }
+
+    .tag-comp {
+      background: #F9EFE0;
+      color: #8A5A19;
+      border: 1px solid #E8CFA6;
+    }
+
+    .tag-extra {
+      background: #F7E8EC;
+      color: var(--burgundy);
+      border: 1px solid #E3B8C3;
+    }
+
+    .sig-mini {
+      height: 20px;
+      max-width: 58px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sig-pending {
+      font-size: 10px;
+      color: #A09890;
+      font-style: italic;
+    }
+
+    .btn-del {
+      background: none;
+      border: none;
+      color: #A09890;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 4px;
+      line-height: 1;
+    }
+
+    .btn-del:hover {
+      color: var(--burgundy);
     }
 
     /* Buttons */
@@ -932,87 +1027,6 @@
 
     .btn-gold:hover {
       background: var(--gold-soft);
-    }
-
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th {
-      text-align: left;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 10px 8px;
-      border-bottom: 1px solid #F1ECE7;
-      vertical-align: middle;
-      white-space: nowrap;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .tag-ord {
-      background: #F2ECE6;
-      color: #4A433D;
-    }
-
-    .tag-comp {
-      background: #F9EFE0;
-      color: #8A5A19;
-      border: 1px solid #E8CFA6;
-    }
-
-    .tag-extra {
-      background: #F7E8EC;
-      color: var(--burgundy);
-      border: 1px solid #E3B8C3;
-    }
-
-    .sig-mini {
-      height: 24px;
-      max-width: 80px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .sig-pending {
-      font-size: 11px;
-      color: #A09890;
-      font-style: italic;
-    }
-
-    .btn-del {
-      background: none;
-      border: none;
-      color: #A09890;
-      cursor: pointer;
-      font-size: 15px;
-      padding: 4px;
-    }
-
-    .btn-del:hover {
-      color: var(--burgundy);
     }
 
     /* Signature Pad */
@@ -1128,6 +1142,12 @@
         border: 1px solid #CCC;
         box-shadow: none;
         break-inside: avoid;
+      }
+      table {
+        font-size: 12px;
+      }
+      th, td {
+        padding: 8px 6px;
       }
       .kpi-box.highlight {
         background: #F2ECE6 !important;
@@ -1317,14 +1337,14 @@
       </div>
     </section>
 
-    <!-- 4. Desplegable del Listado Resumen Mensual (colapsado en móvil, abierto al imprimir PDF) -->
+    <!-- 4. Desplegable del Listado Resumen Mensual (texto grande y tabla compacta) -->
     <button type="button" class="list-accordion-btn no-print" id="listToggleBtn" onclick="toggleListCard()">
       <span id="listToggleLabel">Ver desglose en lista (9 jornadas)</span>
-      <span id="listToggleArrow">▾</span>
+      <span class="list-accordion-arrow" id="listToggleArrow">▾</span>
     </button>
 
     <section class="card list-card" id="listCard">
-      <div class="card-title">
+      <div class="card-title" style="font-size: 16px; margin-bottom: 10px;">
         <span id="listTableTitle">Listado Resumen Mensual · Noviembre 2026</span>
       </div>
       <div class="table-wrap">
@@ -1332,11 +1352,10 @@
           <thead>
             <tr>
               <th>Fecha</th>
-              <th>Entrada</th>
-              <th>Salida</th>
-              <th>Duración</th>
-              <th>Modalidad</th>
-              <th>Firma Trabajador</th>
+              <th>Horario</th>
+              <th>Horas</th>
+              <th>Tipo</th>
+              <th>Firma</th>
               <th class="no-print"></th>
             </tr>
           </thead>
@@ -1463,7 +1482,7 @@
   <script>
     const MONTH_NAMES = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
-    // Únicamente festivos nacionales oficiales en España (sin autonómicos ni locales)
+    // Únicamente festivos nacionales oficiales en España
     const NATIONAL_SPAIN_HOLIDAYS = {
       '01-01': 'Año Nuevo',
       '01-06': 'Reyes Magos',
@@ -1497,7 +1516,6 @@
     let isEditMode = false;
     let inspectedDate = null;
 
-    // Estado del mes activo (por defecto Noviembre 2026)
     let viewYear = 2026;
     let viewMonth = 11; // 1-12
 
@@ -1568,7 +1586,6 @@
       renderAll();
     }
 
-    // Soporte de gesto swipe horizontal izquierda/derecha sobre la cuadrícula
     (function setupHorizontalSwipe() {
       const grid = document.getElementById('calGrid');
       let touchStartX = 0;
@@ -1655,7 +1672,7 @@
       const title = formatMonthTitle(viewYear, viewMonth);
       const count = shifts.filter(s => s.date.startsWith(monthVal)).length;
       const verb = isListOpen ? 'Ocultar' : 'Ver';
-      document.getElementById('listToggleLabel').textContent = `${verb} desglose en lista de ${title} (${count} ${count === 1 ? 'jornada' : 'jornadas'})`;
+      document.getElementById('listToggleLabel').textContent = `${verb} desglose · ${title} (${count})`;
       document.getElementById('listToggleArrow').textContent = isListOpen ? '▴' : '▾';
     }
 
@@ -1665,7 +1682,7 @@
 
       document.getElementById('calTitle').textContent = title;
       document.getElementById('activePeriodBadge').textContent = title;
-      document.getElementById('listTableTitle').textContent = `Listado Resumen Mensual · ${title}`;
+      document.getElementById('listTableTitle').textContent = `Resumen Mensual · ${title}`;
 
       const grid = document.getElementById('calGrid');
       grid.innerHTML = '';
@@ -1915,6 +1932,11 @@
       return `${d}/${m}/${y}`;
     }
 
+    function formatDateCompact(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y.slice(2)}`;
+    }
+
     function renderShiftsTable() {
       const tbody = document.getElementById('shiftsBody');
       tbody.innerHTML = '';
@@ -1934,18 +1956,17 @@
         else extra += h;
 
         const tagClass = s.type === 'ordinaria' ? 'tag-ord' : (s.type === 'complementaria' ? 'tag-comp' : 'tag-extra');
-        const tagLabel = s.type === 'ordinaria' ? 'Ordinaria' : (s.type === 'complementaria' ? 'Complementaria' : 'Extra');
+        const tagLabel = s.type === 'ordinaria' ? 'Ord.' : (s.type === 'complementaria' ? 'Compl.' : 'Extra');
 
         const sigHtml = signatureDataUrl
           ? `<img src="${signatureDataUrl}" alt="Firma" class="sig-mini" />`
-          : `<span class="sig-pending">Pendiente de firma</span>`;
+          : `<span class="sig-pending">Pendiente</span>`;
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><strong>${formatDateES(s.date)}</strong></td>
-          <td>${s.start}</td>
-          <td>${s.end}</td>
-          <td>${h} h</td>
+          <td><strong>${formatDateCompact(s.date)}</strong></td>
+          <td>${s.start}–${s.end}</td>
+          <td>${h}h</td>
           <td><span class="tag ${tagClass}">${tagLabel}</span></td>
           <td>${sigHtml}</td>
           <td class="no-print"><button class="btn-del" title="Eliminar" onclick="removeShift(${s.id})">✕</button></td>
@@ -1987,7 +2008,6 @@
         color: '#4A0D18'
       });
 
-      // Si el usuario añade una fecha de otro mes, saltamos a ese mes para mostrarlo
       const [y, m] = date.split('-').map(Number);
       viewYear = y;
       viewMonth = m;
