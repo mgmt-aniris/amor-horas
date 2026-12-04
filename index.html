@@ -530,6 +530,37 @@
       line-height: 1.2;
     }
 
+    /* Collapsible List Toggle */
+    .list-accordion-btn {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(26, 26, 26, 0.02);
+    }
+
+    .list-accordion-btn:hover {
+      background: var(--bg-sand);
+    }
+
+    .list-card {
+      display: none;
+    }
+
+    .list-card.open {
+      display: block;
+    }
+
     /* Buttons */
     .btn {
       height: 42px;
@@ -755,14 +786,17 @@
       border: 1px solid #CBE7D5;
     }
 
-    /* Print Styles */
+    /* Print Styles: siempre muestra el listado oficial y oculta el calendario */
     @media print {
       body {
         background: #FFFFFF;
         padding: 0;
       }
-      .top-bar, .no-print, .btn-del {
+      .top-bar, .no-print, .btn-del, .list-accordion-btn {
         display: none !important;
+      }
+      .list-card {
+        display: block !important;
       }
       header {
         position: static;
@@ -940,8 +974,13 @@
       </div>
     </section>
 
-    <!-- 4. Tabla Resumen Mensual -->
-    <section class="card">
+    <!-- 4. Desplegable del Listado Resumen Mensual (colapsado en móvil, abierto al imprimir PDF) -->
+    <button type="button" class="list-accordion-btn no-print" id="listToggleBtn" onclick="toggleListCard()">
+      <span id="listToggleLabel">Ver desglose en lista (9 jornadas)</span>
+      <span id="listToggleArrow">▾</span>
+    </button>
+
+    <section class="card list-card" id="listCard">
       <div class="card-title">
         <span>Listado Resumen Mensual del Registro de Jornada</span>
       </div>
@@ -1117,6 +1156,21 @@
     ];
 
     let signatureDataUrl = null;
+    let isListOpen = false;
+
+    function toggleListCard() {
+      isListOpen = !isListOpen;
+      document.getElementById('listCard').classList.toggle('open', isListOpen);
+      updateListToggleText();
+    }
+
+    function updateListToggleText() {
+      const monthVal = document.getElementById('monthSelect').value;
+      const count = shifts.filter(s => s.date.startsWith(monthVal)).length;
+      const verb = isListOpen ? 'Ocultar' : 'Ver';
+      document.getElementById('listToggleLabel').textContent = `${verb} desglose en lista (${count} ${count === 1 ? 'jornada' : 'jornadas'})`;
+      document.getElementById('listToggleArrow').textContent = isListOpen ? '▴' : '▾';
+    }
 
     function renderTemplateBar() {
       const bar = document.getElementById('templateBar');
@@ -1144,10 +1198,10 @@
     }
 
     function renderCalendar() {
-      const monthVal = document.getElementById('monthSelect').value; // e.g. 2026-11
+      const monthVal = document.getElementById('monthSelect').value;
       const [yearStr, monthStr] = monthVal.split('-');
       const year = Number(yearStr);
-      const month = Number(monthStr); // 1-12
+      const month = Number(monthStr);
 
       const monthNames = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
       document.getElementById('calTitle').textContent = `Calendario · ${monthNames[month]} ${year}`;
@@ -1155,8 +1209,8 @@
       const grid = document.getElementById('calGrid');
       grid.innerHTML = '';
 
-      const firstDay = new Date(year, month - 1, 1).getDay(); // 0=Sun..6=Sat
-      const startOffset = (firstDay + 6) % 7; // Monday = 0
+      const firstDay = new Date(year, month - 1, 1).getDay();
+      const startOffset = (firstDay + 6) % 7;
       const daysInMonth = new Date(year, month, 0).getDate();
 
       for (let i = 0; i < startOffset; i++) {
@@ -1358,6 +1412,7 @@
       document.getElementById('kpiComp').textContent = `${comp}h`;
       document.getElementById('kpiExtra').textContent = `${extra}h`;
       document.getElementById('kpiTotal').textContent = `${ord + comp + extra}h`;
+      updateListToggleText();
     }
 
     function addManualShift() {
