@@ -291,14 +291,15 @@
       display: inline;
     }
 
-    /* Day Inspector Popover (when tapping a day outside Edit Mode) */
+    /* Day Inspector Card (Read-Only + Add Shift Shortcut, Supershift Style) */
     .day-inspector {
       display: none;
       margin-top: 12px;
-      background: var(--bg-ivory);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
+      background: #1C1917;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     }
 
     .day-inspector.open {
@@ -309,21 +310,67 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 13px;
+      margin-bottom: 10px;
+      font-size: 12px;
       font-weight: 600;
+      color: #D6D3D1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .day-inspector-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFFFFF;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .day-shift-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 6px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 13px;
+    }
+
+    .day-shift-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .day-inspector-actions {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inspector-add-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+    }
+
+    .inspector-add-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
 
     /* Floating Pencil Edit Button (Bottom Right of Calendar) */
@@ -1068,13 +1115,16 @@
       </div>
       <div class="cal-grid" id="calGrid"></div>
 
-      <!-- Visor rápido del día (cuando NO estás en modo edición) -->
+      <!-- Visor rápido del día (solo lectura + acceso directo a añadir turno, sin botón de borrar) -->
       <div class="day-inspector" id="dayInspector">
         <div class="day-inspector-head">
           <span id="inspectorTitle">Detalle del día</span>
-          <button type="button" class="btn-del" onclick="closeDayInspector()">✕</button>
+          <button type="button" class="day-inspector-close" onclick="closeDayInspector()">✕</button>
         </div>
         <div id="inspectorBody"></div>
+        <div class="day-inspector-actions">
+          <button type="button" class="inspector-add-btn" onclick="openManualForInspectedDay()">+ Añadir turno en este día</button>
+        </div>
       </div>
 
       <!-- Pie del calendario: enlace horario puntual + lápiz flotante de edición -->
@@ -1311,7 +1361,7 @@
     ];
 
     let templates = JSON.parse(localStorage.getItem('amor_shift_templates') || 'null') || DEFAULT_TEMPLATES;
-    let activeToolId = templates[0]?.id || null; // template id or 'ERASER'
+    let activeToolId = templates[0]?.id || null;
     let isEditMode = false;
     let inspectedDate = null;
 
@@ -1386,7 +1436,6 @@
         container.appendChild(chip);
       });
 
-      // Herramienta Borrador Rápido
       const eraser = document.createElement('button');
       eraser.type = 'button';
       eraser.className = 'dock-chip eraser' + (activeToolId === 'ERASER' ? ' active' : '');
@@ -1480,7 +1529,6 @@
 
     function handleDayClick(isoDate) {
       if (!isEditMode) {
-        // Modo consulta seguro: muestra el detalle del día sin añadir turnos por accidente
         inspectedDate = isoDate;
         renderDayInspector();
         renderCalendar();
@@ -1520,7 +1568,7 @@
         return;
       }
       box.classList.add('open');
-      document.getElementById('inspectorTitle').textContent = `Jornadas del ${formatDateES(inspectedDate)}`;
+      document.getElementById('inspectorTitle').textContent = `${formatDateES(inspectedDate)}`;
       const body = document.getElementById('inspectorBody');
       body.innerHTML = '';
 
@@ -1529,7 +1577,7 @@
         .sort((a, b) => a.start.localeCompare(b.start));
 
       if (dayShifts.length === 0) {
-        body.innerHTML = `<div style="font-size:12px; color:var(--ink-muted);">Sin turnos asignados. Pulsa el lápiz de abajo a la derecha para añadir turnos.</div>`;
+        body.innerHTML = `<div style="font-size:12px; color:#A8A29E; padding:4px 0;">Sin turnos registrados este día.</div>`;
         return;
       }
 
@@ -1539,17 +1587,25 @@
         const row = document.createElement('div');
         row.className = 'day-shift-row';
         row.innerHTML = `
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="tpl-dot" style="background:${s.color || '#4A0D18'};"></span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="tpl-dot" style="background:${s.color || '#C5A572'};"></span>
             <div>
-              <strong>${s.label || 'Turno'}</strong> · ${s.start}–${s.end} (${h}h)
-              <div style="font-size:11px; color:var(--ink-muted);">${modLabel}</div>
+              <div style="font-weight:600; color:#FFFFFF;">${s.label || 'Turno'} · <span style="font-weight:400; color:#D6D3D1;">${modLabel}</span></div>
+              <div style="font-size:12px; color:#A8A29E;">${s.start} – ${s.end}</div>
             </div>
           </div>
-          <button type="button" class="btn-del" title="Quitar turno" onclick="removeShift(${s.id})">✕</button>
+          <div style="font-weight:600; color:#E8DCC8;">${h}h</div>
         `;
         body.appendChild(row);
       });
+    }
+
+    function openManualForInspectedDay() {
+      if (inspectedDate) {
+        document.getElementById('inDate').value = inspectedDate;
+      }
+      document.getElementById('manualBox').classList.add('open');
+      document.getElementById('manualBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function closeDayInspector() {
