@@ -590,14 +590,14 @@
         <span>Registrar Jornada</span>
       </div>
       <div class="form-grid">
-        <!-- Primera fila: Entrada y Salida -->
+        <!-- Primera fila: Entrada y Salida (Formato 24h fijo) -->
         <div class="field">
           <label>Entrada</label>
-          <input type="time" id="inStart" value="12:00" />
+          <select id="inStart"></select>
         </div>
         <div class="field">
           <label>Salida</label>
-          <input type="time" id="inEnd" value="20:00" />
+          <select id="inEnd"></select>
         </div>
 
         <!-- Segunda fila: Fecha y Tipo de Hora -->
@@ -704,6 +704,24 @@
   </main>
 
   <script>
+    // Generar selectores fijos en formato 24h (cada 15 min)
+    function populateTimeSelects() {
+      const startSel = document.getElementById('inStart');
+      const endSel = document.getElementById('inEnd');
+      for (let h = 0; h < 24; h++) {
+        for (let m = 0; m < 60; m += 15) {
+          const hh = String(h).padStart(2, '0');
+          const mm = String(m).padStart(2, '0');
+          const val = `${hh}:${mm}`;
+          startSel.add(new Option(val, val));
+          endSel.add(new Option(val, val));
+        }
+      }
+      startSel.value = '12:00';
+      endSel.value = '20:00';
+    }
+    populateTimeSelects();
+
     let shifts = [
       { id: 1, date: '2026-11-20', start: '17:00', end: '21:00', type: 'ordinaria' },
       { id: 2, date: '2026-11-21', start: '12:00', end: '20:00', type: 'ordinaria' },
@@ -737,7 +755,8 @@
 
       let ord = 0, comp = 0, extra = 0;
 
-      shifts.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+      // Orden descendente: de la jornada más reciente a la más antigua
+      shifts.sort((a, b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
 
       shifts.forEach(s => {
         const h = calcHours(s.start, s.end);
