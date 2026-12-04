@@ -846,20 +846,20 @@
       line-height: 1.2;
     }
 
-    /* Collapsible List Toggle — Texto más grande y legible */
+    /* Collapsible List Toggle — Botón grande y bien legible */
     .list-accordion-btn {
       width: 100%;
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px 18px;
+      padding: 16px 18px;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--ink);
       text-align: left;
@@ -881,56 +881,77 @@
 
     .list-card {
       display: none;
-      padding: 16px 14px;
     }
 
     .list-card.open {
       display: block;
     }
 
-    /* Compact Table (encaja en pantalla móvil sin scroll lateral) */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
+    /* Lista en 2 líneas por jornada en pantalla (letra grande + cero scroll horizontal) */
+    .shift-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
+    .shift-row-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    th {
-      text-align: left;
-      font-size: 9px;
+    .shift-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shift-row-date {
+      font-size: 15px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      padding: 6px 4px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      color: var(--ink);
     }
 
-    td {
-      padding: 7px 4px;
-      border-bottom: 1px solid #F1ECE7;
-      vertical-align: middle;
-      white-space: nowrap;
-      line-height: 1.25;
+    .shift-row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shift-row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shift-row-time {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .shift-row-time strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
     .tag {
       display: inline-block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 2px 6px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
     .tag-ord {
-      background: #F2ECE6;
-      color: #4A433D;
+      background: #EAE2D9;
+      color: #3D3630;
     }
 
     .tag-comp {
@@ -946,30 +967,35 @@
     }
 
     .sig-mini {
-      height: 20px;
-      max-width: 58px;
+      height: 22px;
+      max-width: 72px;
       object-fit: contain;
       display: block;
     }
 
     .sig-pending {
-      font-size: 10px;
-      color: #A09890;
+      font-size: 12px;
+      color: #8E867E;
       font-style: italic;
     }
 
     .btn-del {
       background: none;
       border: none;
-      color: #A09890;
+      color: #8E867E;
       cursor: pointer;
-      font-size: 14px;
-      padding: 2px 4px;
+      font-size: 16px;
+      padding: 2px 6px;
       line-height: 1;
     }
 
     .btn-del:hover {
       color: var(--burgundy);
+    }
+
+    /* Tabla oficial oculta en móvil (se activa solo al imprimir PDF oficial) */
+    .print-only-table {
+      display: none;
     }
 
     /* Buttons */
@@ -1116,17 +1142,36 @@
       border: 1px solid #CBE7D5;
     }
 
-    /* Print Styles */
+    /* Print Styles: en PDF oficial imprime la tabla formal de columnas */
     @media print {
       body {
         background: #FFFFFF;
         padding: 0;
       }
-      .top-bar, .no-print, .btn-del, .list-accordion-btn, .edit-dock {
+      .top-bar, .no-print, .btn-del, .list-accordion-btn, .edit-dock, .shift-cards-list {
         display: none !important;
       }
       .list-card {
         display: block !important;
+      }
+      .print-only-table {
+        display: table !important;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .print-only-table th {
+        text-align: left;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #444;
+        padding: 8px 6px;
+        border-bottom: 1.5px solid #000;
+      }
+      .print-only-table td {
+        padding: 8px 6px;
+        border-bottom: 1px solid #DDD;
       }
       header {
         position: static;
@@ -1142,12 +1187,6 @@
         border: 1px solid #CCC;
         box-shadow: none;
         break-inside: avoid;
-      }
-      table {
-        font-size: 12px;
-      }
-      th, td {
-        padding: 8px 6px;
       }
       .kpi-box.highlight {
         background: #F2ECE6 !important;
@@ -1337,31 +1376,34 @@
       </div>
     </section>
 
-    <!-- 4. Desplegable del Listado Resumen Mensual (texto grande y tabla compacta) -->
+    <!-- 4. Desplegable del Listado Resumen Mensual (tarjetas de 2 líneas en móvil + tabla al imprimir PDF) -->
     <button type="button" class="list-accordion-btn no-print" id="listToggleBtn" onclick="toggleListCard()">
-      <span id="listToggleLabel">Ver desglose en lista (9 jornadas)</span>
+      <span id="listToggleLabel">Ver desglose · Noviembre 2026 (9)</span>
       <span class="list-accordion-arrow" id="listToggleArrow">▾</span>
     </button>
 
     <section class="card list-card" id="listCard">
-      <div class="card-title" style="font-size: 16px; margin-bottom: 10px;">
-        <span id="listTableTitle">Listado Resumen Mensual · Noviembre 2026</span>
+      <div class="card-title">
+        <span id="listTableTitle">Resumen Mensual · Noviembre 2026</span>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Fecha</th>
-              <th>Horario</th>
-              <th>Horas</th>
-              <th>Tipo</th>
-              <th>Firma</th>
-              <th class="no-print"></th>
-            </tr>
-          </thead>
-          <tbody id="shiftsBody"></tbody>
-        </table>
-      </div>
+
+      <!-- Vista en pantalla: bloques limpios de 2 líneas sin scroll horizontal -->
+      <div class="shift-cards-list" id="shiftCardsList"></div>
+
+      <!-- Vista para PDF oficial / impresión: tabla formal completa -->
+      <table class="print-only-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Entrada</th>
+            <th>Salida</th>
+            <th>Duración</th>
+            <th>Modalidad</th>
+            <th>Firma Trabajador</th>
+          </tr>
+        </thead>
+        <tbody id="shiftsPrintBody"></tbody>
+      </table>
     </section>
 
     <!-- 5. Módulo de Firma Electrónica Avanzada -->
@@ -1481,6 +1523,7 @@
 
   <script>
     const MONTH_NAMES = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const WEEKDAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
     // Únicamente festivos nacionales oficiales en España
     const NATIONAL_SPAIN_HOLIDAYS = {
@@ -1932,22 +1975,29 @@
       return `${d}/${m}/${y}`;
     }
 
-    function formatDateCompact(iso) {
-      const [y, m, d] = iso.split('-');
-      return `${d}/${m}/${y.slice(2)}`;
+    function formatDateWithDay(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dayName = WEEKDAY_NAMES[new Date(y, m - 1, d).getDay()];
+      return `${dayName}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
     }
 
-    function renderShiftsTable() {
-      const tbody = document.getElementById('shiftsBody');
-      tbody.innerHTML = '';
-      const monthVal = getActiveMonthVal();
+    function renderShiftsList() {
+      const cardsWrap = document.getElementById('shiftCardsList');
+      const printBody = document.getElementById('shiftsPrintBody');
+      cardsWrap.innerHTML = '';
+      printBody.innerHTML = '';
 
+      const monthVal = getActiveMonthVal();
       let ord = 0, comp = 0, extra = 0;
 
       // Orden cronológico ascendente: del primer día del mes al último
       const monthShifts = shifts
         .filter(s => s.date.startsWith(monthVal))
         .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+
+      if (monthShifts.length === 0) {
+        cardsWrap.innerHTML = `<div style="font-size:13px; color:var(--ink-muted); text-align:center; padding:12px 0;">No hay jornadas registradas en este mes.</div>`;
+      }
 
       monthShifts.forEach(s => {
         const h = calcHours(s.start, s.end);
@@ -1956,22 +2006,41 @@
         else extra += h;
 
         const tagClass = s.type === 'ordinaria' ? 'tag-ord' : (s.type === 'complementaria' ? 'tag-comp' : 'tag-extra');
-        const tagLabel = s.type === 'ordinaria' ? 'Ord.' : (s.type === 'complementaria' ? 'Compl.' : 'Extra');
+        const tagLabel = s.type === 'ordinaria' ? 'Ordinaria' : (s.type === 'complementaria' ? 'Complementaria' : 'Extra');
 
         const sigHtml = signatureDataUrl
           ? `<img src="${signatureDataUrl}" alt="Firma" class="sig-mini" />`
-          : `<span class="sig-pending">Pendiente</span>`;
+          : `<span class="sig-pending">Pendiente de firma</span>`;
 
+        // 1. Tarjeta de 2 líneas para móvil (letra grande, sin scroll lateral)
+        const card = document.createElement('div');
+        card.className = 'shift-row-card';
+        card.innerHTML = `
+          <div class="shift-row-top">
+            <span class="shift-row-date">${formatDateWithDay(s.date)}</span>
+            <div class="shift-row-right">
+              ${sigHtml}
+              <button type="button" class="btn-del" title="Eliminar" onclick="removeShift(${s.id})">✕</button>
+            </div>
+          </div>
+          <div class="shift-row-bottom">
+            <span class="shift-row-time">${s.start} – ${s.end} · <strong>${h}h</strong></span>
+            <span class="tag ${tagClass}">${tagLabel}</span>
+          </div>
+        `;
+        cardsWrap.appendChild(card);
+
+        // 2. Fila de tabla formal para impresión / PDF oficial
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><strong>${formatDateCompact(s.date)}</strong></td>
-          <td>${s.start}–${s.end}</td>
-          <td>${h}h</td>
-          <td><span class="tag ${tagClass}">${tagLabel}</span></td>
+          <td><strong>${formatDateES(s.date)}</strong></td>
+          <td>${s.start}</td>
+          <td>${s.end}</td>
+          <td>${h} h</td>
+          <td>${tagLabel}</td>
           <td>${sigHtml}</td>
-          <td class="no-print"><button class="btn-del" title="Eliminar" onclick="removeShift(${s.id})">✕</button></td>
         `;
-        tbody.appendChild(tr);
+        printBody.appendChild(tr);
       });
 
       document.getElementById('kpiOrd').textContent = `${ord}h`;
@@ -2030,7 +2099,7 @@
       if (isEditMode) renderEditDock();
       renderCalendar();
       renderDayInspector();
-      renderShiftsTable();
+      renderShiftsList();
     }
 
     const canvas = document.getElementById('sigCanvas');
@@ -2097,7 +2166,7 @@
       signatureDataUrl = null;
       placeholder.style.display = 'flex';
       invalidateSeal();
-      renderShiftsTable();
+      renderShiftsList();
     }
 
     async function sha256(message) {
@@ -2118,7 +2187,7 @@
       }
 
       signatureDataUrl = canvas.toDataURL('image/png');
-      renderShiftsTable();
+      renderShiftsList();
 
       const monthVal = getActiveMonthVal();
       const monthShifts = shifts
