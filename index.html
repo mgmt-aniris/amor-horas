@@ -846,7 +846,7 @@
       line-height: 1.2;
     }
 
-    /* Collapsible List Toggle — Botón grande y legible */
+    /* Collapsible List Toggle */
     .list-accordion-btn {
       width: 100%;
       background: var(--bg-card);
@@ -1138,7 +1138,7 @@
     }
 
     /* =====================================================================
-       PLANTILLA OFICIAL A4 PARA IMPRESIÓN / PDF (CALCADA A LA DE GESTORÍA)
+       PLANTILLA OFICIAL A4 EN UNA SOLA PÁGINA (SIN SALTO A HOJA 2)
        ===================================================================== */
     .official-a4-sheet {
       display: none;
@@ -1146,16 +1146,17 @@
 
     @page {
       size: A4 portrait;
-      margin: 10mm 12mm;
+      margin: 6mm 10mm;
     }
 
     @media print {
-      body {
+      html, body {
         background: #FFFFFF !important;
         padding: 0 !important;
         margin: 0 !important;
         color: #000000 !important;
         font-family: Arial, Helvetica, sans-serif !important;
+        height: auto !important;
       }
 
       .top-bar, header, main, .edit-dock, .modal-backdrop {
@@ -1166,27 +1167,28 @@
         display: block !important;
         width: 100%;
         color: #000000;
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
 
       .a4-title {
         text-align: center;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 700;
-        margin-bottom: 8px;
-        letter-spacing: 0.01em;
+        margin-bottom: 5px;
       }
 
       .a4-meta-table {
         width: 100%;
         border-collapse: collapse;
-        margin-bottom: 8px;
-        font-size: 9.5px;
+        margin-bottom: 5px;
+        font-size: 8.8px;
       }
 
       .a4-meta-table td {
         border: 1px solid #222222;
-        padding: 3px 6px;
-        height: 18px;
+        padding: 2px 5px;
+        height: 15px;
       }
 
       .a4-meta-label {
@@ -1205,7 +1207,7 @@
       .a4-days-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 9.5px;
+        font-size: 8.8px;
       }
 
       .a4-days-table th {
@@ -1213,46 +1215,47 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
         border: 1px solid #222222;
-        padding: 4px 4px;
+        padding: 3px 3px;
         text-align: center;
-        font-size: 8.5px;
+        font-size: 7.8px;
         font-weight: 700;
-        line-height: 1.15;
+        line-height: 1.1;
       }
 
       .a4-days-table td {
         border: 1px solid #222222;
-        padding: 1.5px 5px;
-        height: 19.5px;
+        padding: 0.5px 4px;
+        height: 15.8px;
         text-align: center;
         vertical-align: middle;
+        line-height: 1.05;
       }
 
       .a4-days-table td.col-date {
         text-align: right;
-        padding-right: 8px;
-        width: 13%;
+        padding-right: 7px;
+        width: 12%;
         font-variant-numeric: tabular-nums;
       }
 
       .a4-days-table td.col-time {
-        width: 15%;
+        width: 13%;
         font-variant-numeric: tabular-nums;
       }
 
       .a4-days-table td.col-hours {
-        width: 14%;
+        width: 16%;
         font-weight: 600;
       }
 
       .a4-days-table td.col-sig {
-        width: 29%;
-        padding: 1px 4px;
+        width: 30%;
+        padding: 0 4px;
       }
 
       .a4-sig-img {
-        height: 16px;
-        max-width: 95px;
+        height: 13.5px;
+        max-width: 90px;
         object-fit: contain;
         display: inline-block;
         vertical-align: middle;
@@ -1261,12 +1264,12 @@
       .a4-totals-table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 6px;
-        font-size: 10px;
+        margin-top: 4px;
+        font-size: 9.2px;
       }
 
       .a4-totals-table td {
-        padding: 3px 5px;
+        padding: 2px 4px;
       }
 
       .a4-total-label {
@@ -1275,22 +1278,22 @@
         print-color-adjust: exact;
         border: 1px solid #222222;
         font-weight: 700;
-        width: 24%;
+        width: 25%;
       }
 
       .a4-total-box {
         border: 1px solid #222222;
         text-align: center;
         font-weight: 700;
-        width: 14%;
+        width: 16%;
       }
 
       .a4-signoff-row {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        margin-top: 10px;
-        font-size: 10px;
+        margin-top: 6px;
+        font-size: 9.2px;
       }
 
       .a4-signoff-left, .a4-signoff-right {
@@ -1298,16 +1301,16 @@
       }
 
       .a4-signoff-caption {
-        margin-top: 6px;
-        font-size: 9.5px;
+        margin-top: 3px;
+        font-size: 8.8px;
       }
 
       .a4-worker-final-sig {
-        height: 36px;
-        max-width: 150px;
+        height: 28px;
+        max-width: 135px;
         object-fit: contain;
         display: block;
-        margin-top: 4px;
+        margin-top: 2px;
       }
     }
   </style>
@@ -1504,7 +1507,7 @@
         <span>Validación y Exportación PDF Oficial</span>
       </div>
       <p style="font-size: 13px; color: var(--ink-muted);">
-        Dibuja tu rúbrica en el recuadro para estamparla en la hoja mensual oficial (o imprime directamente el parte relleno para firmarlo a mano).
+        Dibuja tu rúbrica en el recuadro y se estampará automáticamente en cada día trabajado y al pie de la hoja oficial A4.
       </p>
 
       <div class="sig-container">
@@ -1514,7 +1517,7 @@
 
       <div class="sig-actions">
         <button type="button" class="btn btn-outline" onclick="clearSignature()">Borrar firma</button>
-        <span style="font-size: 11px; color: var(--ink-muted);">Art. 34.9 ET · Hoja A4 Oficial</span>
+        <span style="font-size: 11px; color: var(--ink-muted);">Se estampa automáticamente al firmar</span>
       </div>
 
       <label class="legal-check">
@@ -1524,10 +1527,10 @@
 
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button type="button" class="btn btn-gold" onclick="signAndSeal()">
-          Validar Mes y Estampar Firma
+          Validar Mes y Generar Sello SHA-256
         </button>
         <button type="button" class="btn btn-primary" style="width: 100%; height: 46px;" onclick="printOfficialSheet()">
-          Imprimir / Guardar PDF Oficial (Formato Gestoría)
+          Imprimir / Guardar PDF Oficial (1 Hoja A4)
         </button>
       </div>
 
@@ -1541,7 +1544,7 @@
   </main>
 
   <!-- =====================================================================
-       HOJA OFICIAL A4 PARA IMPRESIÓN / GUARDAR COMO PDF (CALCADA A GESTORÍA)
+       HOJA OFICIAL A4 EN UNA SOLA PÁGINA PARA IMPRESIÓN / GUARDAR COMO PDF
        ===================================================================== -->
   <section class="official-a4-sheet" id="officialA4Sheet"></section>
 
@@ -1674,7 +1677,6 @@
     const MONTH_NAMES = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const WEEKDAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
-    // Datos de cabecera del PDF guardados localmente
     const DEFAULT_PDF_META = {
       empresa: 'Amor GmbH Sucursal en España',
       cif: '',
@@ -1727,7 +1729,6 @@
       closePdfDataModal();
     }
 
-    // Únicamente festivos nacionales oficiales en España
     const NATIONAL_SPAIN_HOLIDAYS = {
       '01-01': 'Año Nuevo',
       '01-06': 'Reyes Magos',
@@ -1762,7 +1763,7 @@
     let inspectedDate = null;
 
     let viewYear = 2026;
-    let viewMonth = 11; // 1-12
+    let viewMonth = 11;
 
     function getActiveMonthVal() {
       return `${viewYear}-${String(viewMonth).padStart(2, '0')}`;
@@ -2243,7 +2244,7 @@
       buildOfficialA4Sheet();
     }
 
-    // Genera la hoja A4 oficial con las 30/31 filas del mes calcada a la de la gestoría
+    // Genera la hoja A4 oficial en una sola página con firma estampada
     function buildOfficialA4Sheet() {
       const sheet = document.getElementById('officialA4Sheet');
       const monthStr = String(viewMonth).padStart(2, '0');
@@ -2259,7 +2260,6 @@
       let totalOrd = 0;
       let totalExtraComp = 0;
 
-      // Construir filas del día 01 al último día del mes
       let rowsHtml = '';
       for (let d = 1; d <= daysInMonth; d++) {
         const dd = String(d).padStart(2, '0');
@@ -2280,7 +2280,6 @@
             </tr>
           `;
         } else {
-          // Si hay 1 o más turnos en ese día, los reflejamos cronológicamente
           const firstStart = dayItems[0].start;
           const lastEnd = dayItems[dayItems.length - 1].end;
           let dayOrd = 0;
@@ -2355,7 +2354,7 @@
               <th>HORA ENTRADA</th>
               <th>HORA SALIDA</th>
               <th>HORAS<br>ORDINARIAS</th>
-              <th>HORAS EXTRAS</th>
+              <th>HORAS COMPLEMENT.<br>/ EXTRAS</th>
               <th>FIRMA DEL TRABAJADOR</th>
             </tr>
           </thead>
@@ -2367,10 +2366,10 @@
         <table class="a4-totals-table">
           <tr>
             <td class="a4-total-label">TOTAL HORAS</td>
-            <td style="width: 19%;"></td>
+            <td style="width: 13%;"></td>
             <td class="a4-total-box">${totalOrd > 0 ? totalOrd : '0'}</td>
             <td class="a4-total-box">${totalExtraComp > 0 ? totalExtraComp : ''}</td>
-            <td style="width: 29%;"></td>
+            <td style="width: 30%;"></td>
           </tr>
         </table>
 
@@ -2389,7 +2388,12 @@
     }
 
     function printOfficialSheet() {
-      buildOfficialA4Sheet();
+      if (hasStrokes && !signatureDataUrl) {
+        signatureDataUrl = canvas.toDataURL('image/png');
+        renderShiftsList();
+      } else {
+        buildOfficialA4Sheet();
+      }
       window.print();
     }
 
@@ -2493,7 +2497,12 @@
     }
 
     function endDraw() {
+      if (!drawing) return;
       drawing = false;
+      if (hasStrokes) {
+        signatureDataUrl = canvas.toDataURL('image/png');
+        renderShiftsList();
+      }
     }
 
     canvas.addEventListener('mousedown', startDraw);
