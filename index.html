@@ -125,11 +125,11 @@
     }
 
     .card-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -172,7 +172,7 @@
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
     }
 
     .field {
@@ -181,25 +181,45 @@
 
     .field label {
       display: block;
-      font-size: 11px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--ink-muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .field input, .field select {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      height: 40px;
-      padding: 0 10px;
+      height: 46px;
+      line-height: 44px;
+      padding: 0 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 13px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
       font-family: inherit;
-      background: var(--bg-ivory);
+      background-color: var(--bg-ivory);
       color: var(--ink);
+      display: flex;
+      align-items: center;
+    }
+
+    .field input::-webkit-date-and-time-value {
+      text-align: left;
+      margin: 0;
+      padding: 0;
+      line-height: 1.2;
+    }
+
+    .field select {
       display: block;
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
     }
 
     .form-submit {
@@ -260,11 +280,11 @@
 
     /* Buttons */
     .btn {
-      height: 40px;
+      height: 44px;
       padding: 0 16px;
       border: none;
-      border-radius: 6px;
-      font-size: 12px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -301,7 +321,7 @@
       border: 1px solid var(--gold);
       color: var(--ink);
       width: 100%;
-      height: 44px;
+      height: 46px;
       font-size: 12px;
     }
 
