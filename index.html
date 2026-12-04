@@ -216,10 +216,32 @@
 
     .field select {
       display: block;
-      padding-right: 32px;
+      padding-right: 28px;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 12px center;
+      background-position: right 10px center;
+    }
+
+    /* Split Time Selector (Horas 10-22 + Minutos 00/15/30/45) */
+    .time-split {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .time-split span {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .time-split select {
+      padding-left: 10px;
+      padding-right: 24px;
+      background-position: right 8px center;
+      text-align: center;
     }
 
     .form-submit {
@@ -590,14 +612,32 @@
         <span>Registrar Jornada</span>
       </div>
       <div class="form-grid">
-        <!-- Primera fila: Entrada y Salida (Formato 24h fijo) -->
+        <!-- Primera fila: Entrada y Salida divididas en Hora (10-22) y Minutos (00/15/30/45) -->
         <div class="field">
           <label>Entrada</label>
-          <select id="inStart"></select>
+          <div class="time-split">
+            <select id="inStartH" aria-label="Hora entrada"></select>
+            <span>:</span>
+            <select id="inStartM" aria-label="Minutos entrada">
+              <option value="00" selected>00</option>
+              <option value="15">15</option>
+              <option value="30">30</option>
+              <option value="45">45</option>
+            </select>
+          </div>
         </div>
         <div class="field">
           <label>Salida</label>
-          <select id="inEnd"></select>
+          <div class="time-split">
+            <select id="inEndH" aria-label="Hora salida"></select>
+            <span>:</span>
+            <select id="inEndM" aria-label="Minutos salida">
+              <option value="00" selected>00</option>
+              <option value="15">15</option>
+              <option value="30">30</option>
+              <option value="45">45</option>
+            </select>
+          </div>
         </div>
 
         <!-- Segunda fila: Fecha y Tipo de Hora -->
@@ -704,23 +744,19 @@
   </main>
 
   <script>
-    // Generar selectores fijos en formato 24h (cada 15 min)
-    function populateTimeSelects() {
-      const startSel = document.getElementById('inStart');
-      const endSel = document.getElementById('inEnd');
-      for (let h = 0; h < 24; h++) {
-        for (let m = 0; m < 60; m += 15) {
-          const hh = String(h).padStart(2, '0');
-          const mm = String(m).padStart(2, '0');
-          const val = `${hh}:${mm}`;
-          startSel.add(new Option(val, val));
-          endSel.add(new Option(val, val));
-        }
+    // Generar selectores de horas de 10 a 22 (horario El Corte Inglés)
+    function populateHourSelects() {
+      const startH = document.getElementById('inStartH');
+      const endH = document.getElementById('inEndH');
+      for (let h = 10; h <= 22; h++) {
+        const hh = String(h).padStart(2, '0');
+        startH.add(new Option(hh, hh));
+        endH.add(new Option(hh, hh));
       }
-      startSel.value = '12:00';
-      endSel.value = '20:00';
+      startH.value = '12';
+      endH.value = '20';
     }
-    populateTimeSelects();
+    populateHourSelects();
 
     let shifts = [
       { id: 1, date: '2026-11-20', start: '17:00', end: '21:00', type: 'ordinaria' },
@@ -792,12 +828,12 @@
 
     function addShift() {
       const date = document.getElementById('inDate').value;
-      const start = document.getElementById('inStart').value;
-      const end = document.getElementById('inEnd').value;
+      const start = `${document.getElementById('inStartH').value}:${document.getElementById('inStartM').value}`;
+      const end = `${document.getElementById('inEndH').value}:${document.getElementById('inEndM').value}`;
       const type = document.getElementById('inType').value;
 
-      if (!date || !start || !end) {
-        alert('Por favor, completa fecha, hora de entrada y hora de salida.');
+      if (!date) {
+        alert('Por favor, selecciona una fecha.');
         return;
       }
 
