@@ -1336,7 +1336,7 @@
         <span>Validación y Descarga PDF Oficial</span>
       </div>
       <p style="font-size: 13px; color: var(--ink-muted);">
-        Dibuja tu rúbrica en el recuadro y se estampará automáticamente en cada día trabajado y al pie de la hoja oficial A4.
+        Dibuja tu rúbrica en el recuadro y se estampará automáticamente en cada turno trabajado y al pie de la hoja oficial A4.
       </p>
 
       <div class="sig-container">
@@ -2120,7 +2120,7 @@
       updateListToggleText();
     }
 
-    // Generación vectorial nativa con jsPDF (nunca sale en blanco en iOS Safari y sin pies de página)
+    // Generación vectorial nativa con jsPDF: 1 fila por cada turno individual (respeta turnos partidos con descanso)
     function downloadVectorPdf() {
       const btn = document.getElementById('btnDownloadPdf');
       const originalText = btn.textContent;
@@ -2145,40 +2145,34 @@
           .filter(s => s.date.startsWith(monthVal))
           .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 
-        const uniqueDates = [...new Set(monthShifts.map(s => s.date))];
         let totalOrd = 0;
         let totalExtraComp = 0;
 
-        const filledEntries = uniqueDates.map(isoDate => {
-          const dayItems = monthShifts.filter(s => s.date === isoDate);
-          const firstStart = dayItems[0].start;
-          const lastEnd = dayItems[dayItems.length - 1].end;
-          let dayOrd = 0;
-          let dayExtra = 0;
+        // Cada turno registrado genera su propia línea con su entrada y salida exacta
+        const filledEntries = monthShifts.map(item => {
+          const h = calcHours(item.start, item.end);
+          let rowOrd = '';
+          let rowExtra = '';
 
-          dayItems.forEach(item => {
-            const h = calcHours(item.start, item.end);
-            if (item.type === 'ordinaria') {
-              dayOrd += h;
-              totalOrd += h;
-            } else {
-              dayExtra += h;
-              totalExtraComp += h;
-            }
-          });
+          if (item.type === 'ordinaria') {
+            rowOrd = String(h);
+            totalOrd += h;
+          } else {
+            rowExtra = String(h);
+            totalExtraComp += h;
+          }
 
           return {
-            dateLabel: formatDateSalamanca(isoDate),
-            start: firstStart,
-            end: lastEnd,
-            ord: dayOrd > 0 ? String(dayOrd) : '',
-            extra: dayExtra > 0 ? String(dayExtra) : ''
+            dateLabel: formatDateSalamanca(item.date),
+            start: item.start,
+            end: item.end,
+            ord: rowOrd,
+            extra: rowExtra
           };
         });
 
         // Márgenes A4
         const leftX = 12;
-        const totalW = 186;
         let y = 14;
 
         doc.setDrawColor(35, 35, 35);
@@ -2224,7 +2218,7 @@
 
         y += 3;
 
-        // Cabecera de la tabla de 30 filas
+        // Cabecera de la tabla de registros
         const colWidths = [26, 26, 26, 26, 26, 56]; // Suma = 186mm
         const headers = ['FECHA', 'HORA ENTRADA', 'HORA SALIDA', 'HORAS', 'HORAS EXTRAS', 'FIRMA DEL TRABAJADOR'];
         const headH = 7;
@@ -2241,11 +2235,13 @@
         });
         y += headH;
 
-        // 30 filas limpias (solo rellenas las trabajadas)
+        // Mínimo 30 filas; si hay más turnos se ajusta la altura para que siga cabiendo en 1 hoja A4
         const totalRows = Math.max(30, filledEntries.length);
-        const rowH = totalRows > 30 ? 5.6 : 6.0;
+        const availableBodyH = 180;
+        const rowH = Math.min(6.0, availableBodyH / totalRows);
+        const textOffsetY = rowH * 0.68;
 
-        doc.setFontSize(8.5);
+        doc.setFontSize(rowH < 5.2 ? 7.8 : 8.5);
         for (let i = 0; i < totalRows; i++) {
           const entry = filledEntries[i];
           x = leftX;
@@ -2257,21 +2253,21 @@
 
           if (entry) {
             doc.setFont('helvetica', 'normal');
-            doc.text(entry.dateLabel, leftX + colWidths[0] / 2, y + 4.1, { align: 'center' });
-            doc.text(entry.start, leftX + colWidths[0] + colWidths[1] / 2, y + 4.1, { align: 'center' });
-            doc.text(entry.end, leftX + colWidths[0] + colWidths[1] + colWidths[2] / 2, y + 4.1, { align: 'center' });
+            doc.text(entry.dateLabel, leftX + colWidths[0] / 2, y + textOffsetY, { align: 'center' });
+            doc.text(entry.start, leftX + colWidths[0] + colWidths[1] / 2, y + textOffsetY, { align: 'center' });
+            doc.text(entry.end, leftX + colWidths[0] + colWidths[1] + colWidths[2] / 2, y + textOffsetY, { align: 'center' });
 
             doc.setFont('helvetica', 'bold');
             if (entry.ord) {
-              doc.text(entry.ord, leftX + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] / 2, y + 4.1, { align: 'center' });
+              doc.text(entry.ord, leftX + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] / 2, y + textOffsetY, { align: 'center' });
             }
             if (entry.extra) {
-              doc.text(entry.extra, leftX + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + colWidths[4] / 2, y + 4.1, { align: 'center' });
+              doc.text(entry.extra, leftX + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + colWidths[4] / 2, y + textOffsetY, { align: 'center' });
             }
 
             if (signatureDataUrl) {
               const sigX = leftX + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + colWidths[4] + 15;
-              doc.addImage(signatureDataUrl, 'PNG', sigX, y + 0.5, 26, rowH - 1);
+              doc.addImage(signatureDataUrl, 'PNG', sigX, y + 0.4, 26, Math.max(2.5, rowH - 0.8));
             }
           }
 
@@ -2328,7 +2324,6 @@
           doc.addImage(signatureDataUrl, 'PNG', rightColX + 2, y + 1.5, 38, 13);
         }
 
-        // Descarga directa como archivo PDF limpio
         doc.save(`Registro_Jornada_${monthVal}.pdf`);
       } catch (err) {
         alert('Error al generar el PDF: ' + (err && err.message ? err.message : 'inténtalo de nuevo'));
