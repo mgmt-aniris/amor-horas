@@ -1138,7 +1138,7 @@
     }
 
     /* =====================================================================
-       PLANTILLA OFICIAL A4 EN UNA SOLA PÁGINA (SIN SALTO A HOJA 2)
+       PLANTILLA OFICIAL A4 CALCADA AL IMPRESO DE SALAMANCA (1 SOLA HOJA)
        ===================================================================== */
     .official-a4-sheet {
       display: none;
@@ -1146,7 +1146,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 6mm 10mm;
+      margin: 7mm 10mm;
     }
 
     @media print {
@@ -1175,20 +1175,20 @@
         text-align: center;
         font-size: 13px;
         font-weight: 700;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
       }
 
       .a4-meta-table {
         width: 100%;
         border-collapse: collapse;
-        margin-bottom: 5px;
-        font-size: 8.8px;
+        margin-bottom: 6px;
+        font-size: 9px;
       }
 
       .a4-meta-table td {
         border: 1px solid #222222;
-        padding: 2px 5px;
-        height: 15px;
+        padding: 2.5px 5px;
+        height: 16px;
       }
 
       .a4-meta-label {
@@ -1207,7 +1207,7 @@
       .a4-days-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 8.8px;
+        font-size: 9px;
       }
 
       .a4-days-table th {
@@ -1215,36 +1215,34 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
         border: 1px solid #222222;
-        padding: 3px 3px;
+        padding: 3.5px 3px;
         text-align: center;
-        font-size: 7.8px;
+        font-size: 8px;
         font-weight: 700;
-        line-height: 1.1;
+        line-height: 1.15;
       }
 
       .a4-days-table td {
         border: 1px solid #222222;
-        padding: 0.5px 4px;
-        height: 15.8px;
+        padding: 1px 4px;
+        height: 16.5px;
         text-align: center;
         vertical-align: middle;
         line-height: 1.05;
       }
 
       .a4-days-table td.col-date {
-        text-align: right;
-        padding-right: 7px;
-        width: 12%;
+        width: 14%;
         font-variant-numeric: tabular-nums;
       }
 
       .a4-days-table td.col-time {
-        width: 13%;
+        width: 14%;
         font-variant-numeric: tabular-nums;
       }
 
       .a4-days-table td.col-hours {
-        width: 16%;
+        width: 14%;
         font-weight: 600;
       }
 
@@ -1254,7 +1252,7 @@
       }
 
       .a4-sig-img {
-        height: 13.5px;
+        height: 14px;
         max-width: 90px;
         object-fit: contain;
         display: inline-block;
@@ -1264,12 +1262,12 @@
       .a4-totals-table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 4px;
-        font-size: 9.2px;
+        margin-top: 5px;
+        font-size: 9.5px;
       }
 
       .a4-totals-table td {
-        padding: 2px 4px;
+        padding: 2.5px 4px;
       }
 
       .a4-total-label {
@@ -1278,22 +1276,22 @@
         print-color-adjust: exact;
         border: 1px solid #222222;
         font-weight: 700;
-        width: 25%;
+        width: 28%;
       }
 
       .a4-total-box {
         border: 1px solid #222222;
         text-align: center;
         font-weight: 700;
-        width: 16%;
+        width: 14%;
       }
 
       .a4-signoff-row {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        margin-top: 6px;
-        font-size: 9.2px;
+        margin-top: 7px;
+        font-size: 9.5px;
       }
 
       .a4-signoff-left, .a4-signoff-right {
@@ -1301,8 +1299,8 @@
       }
 
       .a4-signoff-caption {
-        margin-top: 3px;
-        font-size: 8.8px;
+        margin-top: 4px;
+        font-size: 9px;
       }
 
       .a4-worker-final-sig {
@@ -1343,15 +1341,15 @@
       <div class="meta-grid">
         <div class="meta-item">
           <label>Trabajador/a</label>
-          <span id="uiWorkerName">Carlos Mendoza Navarro</span>
+          <span id="uiWorkerName">Eloy Sánchez García</span>
         </div>
         <div class="meta-item">
           <label>Centro de Trabajo</label>
-          <span id="uiWorkCenter">El Corte Inglés · Madrid</span>
+          <span id="uiWorkCenter">CI SALAMANCA</span>
         </div>
         <div class="meta-item">
-          <label>Empresa / Gestoría</label>
-          <span id="uiCompany">Amor GmbH</span>
+          <label>Empresa / CIF</label>
+          <span id="uiCompany">Amor GmbH sucursal en España · W0047120A</span>
         </div>
         <div class="meta-item">
           <label>Periodo Activo</label>
@@ -1544,7 +1542,7 @@
   </main>
 
   <!-- =====================================================================
-       HOJA OFICIAL A4 EN UNA SOLA PÁGINA PARA IMPRESIÓN / GUARDAR COMO PDF
+       HOJA OFICIAL A4 CALCADA AL IMPRESO DE SALAMANCA (1 SOLA HOJA)
        ===================================================================== -->
   <section class="official-a4-sheet" id="officialA4Sheet"></section>
 
@@ -1636,19 +1634,19 @@
       <div class="form-grid">
         <div class="field" style="grid-column: span 2;">
           <label>Empresa</label>
-          <input type="text" id="cfgEmpresa" placeholder="Ej. Amor GmbH Sucursal en España" />
+          <input type="text" id="cfgEmpresa" placeholder="Amor GmbH sucursal en España" />
         </div>
         <div class="field">
           <label>CIF</label>
-          <input type="text" id="cfgCif" placeholder="Ej. W0000000X" />
+          <input type="text" id="cfgCif" placeholder="W0047120A" />
         </div>
         <div class="field">
           <label>CCC (Seguridad Social)</label>
-          <input type="text" id="cfgCcc" placeholder="Ej. 28/000000000" />
+          <input type="text" id="cfgCcc" placeholder="28/179273673" />
         </div>
         <div class="field" style="grid-column: span 2;">
           <label>Centro de Trabajo</label>
-          <input type="text" id="cfgCentro" placeholder="Ej. El Corte Inglés" />
+          <input type="text" id="cfgCentro" placeholder="CI SALAMANCA" />
         </div>
         <div class="field" style="grid-column: span 2;">
           <label>Trabajador/a</label>
@@ -1660,11 +1658,11 @@
         </div>
         <div class="field">
           <label>Nº Afiliación SS</label>
-          <input type="text" id="cfgNaf" placeholder="Ej. 00/0000000000" />
+          <input type="text" id="cfgNaf" placeholder="Ej. 37/0000000000" />
         </div>
         <div class="field" style="grid-column: span 2;">
           <label>Localidad (pie de firma)</label>
-          <input type="text" id="cfgCiudad" placeholder="Ej. Salamanca / Madrid" />
+          <input type="text" id="cfgCiudad" placeholder="Salamanca" />
         </div>
         <div class="form-submit">
           <button type="button" class="btn btn-primary" style="width: 100%;" onclick="savePdfMeta()">Guardar Datos del PDF</button>
@@ -1678,22 +1676,22 @@
     const WEEKDAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
     const DEFAULT_PDF_META = {
-      empresa: 'Amor GmbH Sucursal en España',
-      cif: '',
-      centro: 'El Corte Inglés',
-      ccc: '',
-      trabajador: 'Carlos Mendoza Navarro',
+      empresa: 'Amor GmbH sucursal en España',
+      cif: 'W0047120A',
+      centro: 'CI SALAMANCA',
+      ccc: '28/179273673',
+      trabajador: 'Eloy Sánchez García',
       nif: '',
       naf: '',
-      ciudad: 'Madrid'
+      ciudad: 'Salamanca'
     };
 
-    let pdfMeta = JSON.parse(localStorage.getItem('amor_pdf_meta') || 'null') || DEFAULT_PDF_META;
+    let pdfMeta = JSON.parse(localStorage.getItem('amor_pdf_meta_v2') || 'null') || DEFAULT_PDF_META;
 
     function applyPdfMetaToUI() {
       document.getElementById('uiWorkerName').textContent = pdfMeta.trabajador || '—';
       document.getElementById('uiWorkCenter').textContent = pdfMeta.centro || '—';
-      document.getElementById('uiCompany').textContent = pdfMeta.empresa || '—';
+      document.getElementById('uiCompany').textContent = `${pdfMeta.empresa || '—'}${pdfMeta.cif ? ' · ' + pdfMeta.cif : ''}`;
     }
 
     function openPdfDataModal() {
@@ -1723,7 +1721,7 @@
         naf: document.getElementById('cfgNaf').value.trim(),
         ciudad: document.getElementById('cfgCiudad').value.trim()
       };
-      localStorage.setItem('amor_pdf_meta', JSON.stringify(pdfMeta));
+      localStorage.setItem('amor_pdf_meta_v2', JSON.stringify(pdfMeta));
       applyPdfMetaToUI();
       buildOfficialA4Sheet();
       closePdfDataModal();
@@ -1763,7 +1761,7 @@
     let inspectedDate = null;
 
     let viewYear = 2026;
-    let viewMonth = 11;
+    let viewMonth = 12;
 
     function getActiveMonthVal() {
       return `${viewYear}-${String(viewMonth).padStart(2, '0')}`;
@@ -1794,15 +1792,15 @@
     populateHourSelects();
 
     let shifts = [
-      { id: 1, date: '2026-11-20', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 2, date: '2026-11-21', start: '12:00', end: '20:00', type: 'ordinaria', label: 'Todo el día', color: '#16A34A' },
-      { id: 3, date: '2026-11-23', start: '10:00', end: '14:00', type: 'complementaria', label: 'Mañana comp.', color: '#9333EA' },
-      { id: 4, date: '2026-11-24', start: '10:00', end: '14:00', type: 'complementaria', label: 'Mañana comp.', color: '#9333EA' },
-      { id: 5, date: '2026-11-25', start: '10:00', end: '14:00', type: 'complementaria', label: 'Mañana comp.', color: '#9333EA' },
-      { id: 6, date: '2026-11-26', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 7, date: '2026-11-27', start: '10:00', end: '14:00', type: 'complementaria', label: 'Mañana comp.', color: '#9333EA' },
-      { id: 8, date: '2026-11-27', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 9, date: '2026-11-28', start: '12:00', end: '20:00', type: 'ordinaria', label: 'Todo el día', color: '#16A34A' }
+      { id: 1, date: '2026-12-03', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
+      { id: 2, date: '2026-12-04', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
+      { id: 3, date: '2026-12-05', start: '12:00', end: '20:00', type: 'ordinaria', label: 'Todo el día', color: '#16A34A' },
+      { id: 4, date: '2026-12-10', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
+      { id: 5, date: '2026-12-11', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
+      { id: 6, date: '2026-12-12', start: '12:00', end: '20:00', type: 'ordinaria', label: 'Todo el día', color: '#16A34A' },
+      { id: 7, date: '2026-12-17', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
+      { id: 8, date: '2026-12-18', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
+      { id: 9, date: '2026-12-19', start: '12:00', end: '20:00', type: 'ordinaria', label: 'Todo el día', color: '#16A34A' }
     ];
 
     let signatureDataUrl = null;
@@ -1825,9 +1823,9 @@
 
     function goToInitialMonth() {
       viewYear = 2026;
-      viewMonth = 11;
+      viewMonth = 12;
       closeDayInspector();
-      document.getElementById('inDate').value = '2026-11-28';
+      document.getElementById('inDate').value = '2026-12-05';
       invalidateSeal();
       renderAll();
     }
@@ -2178,9 +2176,10 @@
       return `${d}/${m}/${y}`;
     }
 
-    function formatDateShortYear(iso) {
+    // Formato exacto del impreso de Salamanca: 1-12-2026 (sin cero inicial en el día)
+    function formatDateSalamanca(iso) {
       const [y, m, d] = iso.split('-');
-      return `${d}/${m}/${y.slice(2)}`;
+      return `${Number(d)}-${Number(m)}-${y}`;
     }
 
     function formatDateWithDay(iso) {
@@ -2244,34 +2243,60 @@
       buildOfficialA4Sheet();
     }
 
-    // Genera la hoja A4 oficial en una sola página con firma estampada
+    // Genera la hoja A4 oficial calcada a la carpeta de trabajo (30 filas limpias + días trabajados)
     function buildOfficialA4Sheet() {
       const sheet = document.getElementById('officialA4Sheet');
       const monthStr = String(viewMonth).padStart(2, '0');
       const monthVal = getActiveMonthVal();
       const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
       const monthUpper = `${MONTH_NAMES[viewMonth].toUpperCase()} ${viewYear}`;
-      const lastDayFormatted = `${String(daysInMonth).padStart(2, '0')}/${monthStr}/${viewYear}`;
+      const lastDayFormatted = `${daysInMonth}-${viewMonth}-${viewYear}`;
 
       const monthShifts = shifts
         .filter(s => s.date.startsWith(monthVal))
         .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 
+      // Agrupar jornadas por día trabajado (solo los días con turno, el resto de líneas van en blanco)
+      const uniqueDates = [...new Set(monthShifts.map(s => s.date))];
       let totalOrd = 0;
       let totalExtraComp = 0;
 
-      let rowsHtml = '';
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dd = String(d).padStart(2, '0');
-        const isoDate = `${viewYear}-${monthStr}-${dd}`;
-        const dateLabel = formatDateShortYear(isoDate);
-
+      const filledEntries = uniqueDates.map(isoDate => {
         const dayItems = monthShifts.filter(s => s.date === isoDate);
+        const firstStart = dayItems[0].start;
+        const lastEnd = dayItems[dayItems.length - 1].end;
+        let dayOrd = 0;
+        let dayExtra = 0;
 
-        if (dayItems.length === 0) {
+        dayItems.forEach(item => {
+          const h = calcHours(item.start, item.end);
+          if (item.type === 'ordinaria') {
+            dayOrd += h;
+            totalOrd += h;
+          } else {
+            dayExtra += h;
+            totalExtraComp += h;
+          }
+        });
+
+        return {
+          dateLabel: formatDateSalamanca(isoDate),
+          start: firstStart,
+          end: lastEnd,
+          ord: dayOrd > 0 ? dayOrd : '',
+          extra: dayExtra > 0 ? dayExtra : ''
+        };
+      });
+
+      const totalRows = Math.max(30, filledEntries.length);
+      let rowsHtml = '';
+
+      for (let i = 0; i < totalRows; i++) {
+        const entry = filledEntries[i];
+        if (!entry) {
           rowsHtml += `
             <tr>
-              <td class="col-date">${dateLabel}</td>
+              <td class="col-date"></td>
               <td class="col-time"></td>
               <td class="col-time"></td>
               <td class="col-hours"></td>
@@ -2280,33 +2305,17 @@
             </tr>
           `;
         } else {
-          const firstStart = dayItems[0].start;
-          const lastEnd = dayItems[dayItems.length - 1].end;
-          let dayOrd = 0;
-          let dayExtra = 0;
-
-          dayItems.forEach(item => {
-            const h = calcHours(item.start, item.end);
-            if (item.type === 'ordinaria') {
-              dayOrd += h;
-              totalOrd += h;
-            } else {
-              dayExtra += h;
-              totalExtraComp += h;
-            }
-          });
-
           const sigCell = signatureDataUrl
             ? `<img src="${signatureDataUrl}" alt="Firma" class="a4-sig-img" />`
             : '';
 
           rowsHtml += `
             <tr>
-              <td class="col-date">${dateLabel}</td>
-              <td class="col-time">${firstStart}</td>
-              <td class="col-time">${lastEnd}</td>
-              <td class="col-hours">${dayOrd > 0 ? dayOrd : ''}</td>
-              <td class="col-hours">${dayExtra > 0 ? dayExtra : ''}</td>
+              <td class="col-date">${entry.dateLabel}</td>
+              <td class="col-time">${entry.start}</td>
+              <td class="col-time">${entry.end}</td>
+              <td class="col-hours">${entry.ord}</td>
+              <td class="col-hours">${entry.extra}</td>
               <td class="col-sig">${sigCell}</td>
             </tr>
           `;
@@ -2353,8 +2362,8 @@
               <th>FECHA</th>
               <th>HORA ENTRADA</th>
               <th>HORA SALIDA</th>
-              <th>HORAS<br>ORDINARIAS</th>
-              <th>HORAS COMPLEMENT.<br>/ EXTRAS</th>
+              <th>HORAS</th>
+              <th>HORAS EXTRAS</th>
               <th>FIRMA DEL TRABAJADOR</th>
             </tr>
           </thead>
@@ -2366,7 +2375,7 @@
         <table class="a4-totals-table">
           <tr>
             <td class="a4-total-label">TOTAL HORAS</td>
-            <td style="width: 13%;"></td>
+            <td style="width: 14%;"></td>
             <td class="a4-total-box">${totalOrd > 0 ? totalOrd : '0'}</td>
             <td class="a4-total-box">${totalExtraComp > 0 ? totalExtraComp : ''}</td>
             <td style="width: 30%;"></td>
