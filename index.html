@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --bg-ivory: #FAF8F6;
@@ -1142,164 +1142,6 @@
       margin: 8px 0;
       border: 1px solid #CBE7D5;
     }
-
-    /* =====================================================================
-       PLANTILLA OFICIAL A4 PARA GENERACIÓN DIRECTA DE PDF LIMPIO (1 HOJA)
-       ===================================================================== */
-    .pdf-render-sandbox {
-      position: fixed;
-      left: -9999px;
-      top: 0;
-      width: 210mm;
-      background: #FFFFFF;
-      z-index: -1;
-    }
-
-    .official-a4-sheet {
-      width: 210mm;
-      min-height: 296mm;
-      padding: 9mm 11mm;
-      background: #FFFFFF;
-      color: #000000;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    .a4-title {
-      text-align: center;
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-bottom: 7px;
-      color: #000000;
-    }
-
-    .a4-meta-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 7px;
-      font-size: 9.5px;
-      color: #000000;
-    }
-
-    .a4-meta-table td {
-      border: 1px solid #222222;
-      padding: 3px 6px;
-      height: 18px;
-    }
-
-    .a4-meta-label {
-      background-color: #D9D9D9;
-      font-weight: 600;
-      width: 15%;
-    }
-
-    .a4-meta-val {
-      width: 35%;
-      font-weight: 500;
-    }
-
-    .a4-days-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 9.5px;
-      color: #000000;
-    }
-
-    .a4-days-table th {
-      background-color: #D9D9D9;
-      border: 1px solid #222222;
-      padding: 4px 3px;
-      text-align: center;
-      font-size: 8.5px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .a4-days-table td {
-      border: 1px solid #222222;
-      padding: 1px 4px;
-      height: 18px;
-      text-align: center;
-      vertical-align: middle;
-      line-height: 1.05;
-    }
-
-    .a4-days-table td.col-date {
-      width: 14%;
-    }
-
-    .a4-days-table td.col-time {
-      width: 14%;
-    }
-
-    .a4-days-table td.col-hours {
-      width: 14%;
-      font-weight: 600;
-    }
-
-    .a4-days-table td.col-sig {
-      width: 30%;
-      padding: 0 4px;
-    }
-
-    .a4-sig-img {
-      height: 15px;
-      max-width: 95px;
-      object-fit: contain;
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    .a4-totals-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 6px;
-      font-size: 10px;
-      color: #000000;
-    }
-
-    .a4-totals-table td {
-      padding: 3px 4px;
-    }
-
-    .a4-total-label {
-      background-color: #D9D9D9;
-      border: 1px solid #222222;
-      font-weight: 700;
-      width: 28%;
-    }
-
-    .a4-total-box {
-      border: 1px solid #222222;
-      text-align: center;
-      font-weight: 700;
-      width: 14%;
-    }
-
-    .a4-signoff-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-top: 9px;
-      font-size: 10px;
-      color: #000000;
-    }
-
-    .a4-signoff-left, .a4-signoff-right {
-      width: 48%;
-    }
-
-    .a4-signoff-caption {
-      margin-top: 5px;
-      font-size: 9.5px;
-    }
-
-    .a4-worker-final-sig {
-      height: 32px;
-      max-width: 145px;
-      object-fit: contain;
-      display: block;
-      margin-top: 3px;
-    }
   </style>
 </head>
 <body>
@@ -1348,7 +1190,7 @@
     </section>
 
     <!-- 2. Calendario con flechas izquierda/derecha + deslizamiento horizontal -->
-    <section class="card cal-card no-print" id="calCard">
+    <section class="card cal-card" id="calCard">
       <div class="cal-top-controls">
         <div class="month-nav-group">
           <button type="button" class="nav-arrow-btn" aria-label="Mes anterior" onclick="changeMonth(-1)">‹</button>
@@ -1438,7 +1280,7 @@
           </div>
           <div class="field">
             <label>Fecha</label>
-            <input type="date" id="inDate" value="2026-11-28" />
+            <input type="date" id="inDate" />
           </div>
           <div class="field">
             <label>Tipo de Hora</label>
@@ -1476,7 +1318,7 @@
     </section>
 
     <!-- 4. Desplegable del Listado Resumen Mensual -->
-    <button type="button" class="list-accordion-btn no-print" id="listToggleBtn" onclick="toggleListCard()">
+    <button type="button" class="list-accordion-btn" id="listToggleBtn" onclick="toggleListCard()">
       <span id="listToggleLabel">Ver desglose · Noviembre 2026 (0)</span>
       <span class="list-accordion-arrow" id="listToggleArrow">▾</span>
     </button>
@@ -1489,7 +1331,7 @@
     </section>
 
     <!-- 5. Módulo de Firma Electrónica Avanzada y Descarga Directa PDF -->
-    <section class="card no-print">
+    <section class="card">
       <div class="card-title">
         <span>Validación y Descarga PDF Oficial</span>
       </div>
@@ -1516,7 +1358,7 @@
         <button type="button" class="btn btn-gold" onclick="signAndSeal()">
           Validar Mes y Generar Sello SHA-256
         </button>
-        <button type="button" class="btn btn-primary" id="btnDownloadPdf" style="width: 100%; height: 46px;" onclick="downloadCleanPdf()">
+        <button type="button" class="btn btn-primary" id="btnDownloadPdf" style="width: 100%; height: 46px;" onclick="downloadVectorPdf()">
           Descargar PDF Oficial Limpio (1 Hoja A4)
         </button>
       </div>
@@ -1530,13 +1372,8 @@
     </section>
   </main>
 
-  <!-- Contenedor oculto donde se renderiza la hoja A4 limpia para exportar directo a PDF -->
-  <div class="pdf-render-sandbox">
-    <section class="official-a4-sheet" id="officialA4Sheet"></section>
-  </div>
-
   <!-- Barra flotante inferior de Modo Edición -->
-  <div class="edit-dock no-print" id="editDock">
+  <div class="edit-dock" id="editDock">
     <div class="edit-dock-top">
       <span id="dockHint">Selecciona un turno y toca los días del calendario</span>
       <button type="button" class="dock-close-btn" title="Cerrar modo edición" onclick="setEditMode(false)">✕</button>
@@ -1721,7 +1558,6 @@
       };
       localStorage.setItem('amor_pdf_meta_v3', JSON.stringify(pdfMeta));
       applyPdfMetaToUI();
-      buildOfficialA4Sheet();
       closePdfDataModal();
     }
 
@@ -1758,7 +1594,6 @@
     let isEditMode = false;
     let inspectedDate = null;
 
-    // Arranque en el mes actual real del dispositivo
     const now = new Date();
     let viewYear = now.getFullYear();
     let viewMonth = now.getMonth() + 1;
@@ -1775,7 +1610,6 @@
       localStorage.setItem('amor_shift_templates', JSON.stringify(templates));
     }
 
-    // Almacenamiento permanente de todos los turnos en localStorage
     const SHIFTS_STORAGE_KEY = 'amor_saved_shifts_v1';
     let shifts = JSON.parse(localStorage.getItem(SHIFTS_STORAGE_KEY) || '[]');
 
@@ -2284,160 +2118,10 @@
       document.getElementById('kpiExtra').textContent = `${extra}h`;
       document.getElementById('kpiTotal').textContent = `${ord + comp + extra}h`;
       updateListToggleText();
-      buildOfficialA4Sheet();
     }
 
-    function buildOfficialA4Sheet() {
-      const sheet = document.getElementById('officialA4Sheet');
-      const monthVal = getActiveMonthVal();
-      const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
-      const monthUpper = `${MONTH_NAMES[viewMonth].toUpperCase()} ${viewYear}`;
-      const lastDayFormatted = `${daysInMonth}-${viewMonth}-${viewYear}`;
-
-      const monthShifts = shifts
-        .filter(s => s.date.startsWith(monthVal))
-        .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
-
-      const uniqueDates = [...new Set(monthShifts.map(s => s.date))];
-      let totalOrd = 0;
-      let totalExtraComp = 0;
-
-      const filledEntries = uniqueDates.map(isoDate => {
-        const dayItems = monthShifts.filter(s => s.date === isoDate);
-        const firstStart = dayItems[0].start;
-        const lastEnd = dayItems[dayItems.length - 1].end;
-        let dayOrd = 0;
-        let dayExtra = 0;
-
-        dayItems.forEach(item => {
-          const h = calcHours(item.start, item.end);
-          if (item.type === 'ordinaria') {
-            dayOrd += h;
-            totalOrd += h;
-          } else {
-            dayExtra += h;
-            totalExtraComp += h;
-          }
-        });
-
-        return {
-          dateLabel: formatDateSalamanca(isoDate),
-          start: firstStart,
-          end: lastEnd,
-          ord: dayOrd > 0 ? dayOrd : '',
-          extra: dayExtra > 0 ? dayExtra : ''
-        };
-      });
-
-      const totalRows = Math.max(30, filledEntries.length);
-      let rowsHtml = '';
-
-      for (let i = 0; i < totalRows; i++) {
-        const entry = filledEntries[i];
-        if (!entry) {
-          rowsHtml += `
-            <tr>
-              <td class="col-date"></td>
-              <td class="col-time"></td>
-              <td class="col-time"></td>
-              <td class="col-hours"></td>
-              <td class="col-hours"></td>
-              <td class="col-sig"></td>
-            </tr>
-          `;
-        } else {
-          const sigCell = signatureDataUrl
-            ? `<img src="${signatureDataUrl}" alt="Firma" class="a4-sig-img" />`
-            : '';
-
-          rowsHtml += `
-            <tr>
-              <td class="col-date">${entry.dateLabel}</td>
-              <td class="col-time">${entry.start}</td>
-              <td class="col-time">${entry.end}</td>
-              <td class="col-hours">${entry.ord}</td>
-              <td class="col-hours">${entry.extra}</td>
-              <td class="col-sig">${sigCell}</td>
-            </tr>
-          `;
-        }
-      }
-
-      const finalWorkerSigHtml = signatureDataUrl
-        ? `<img src="${signatureDataUrl}" alt="Firma Trabajador" class="a4-worker-final-sig" />`
-        : '';
-
-      sheet.innerHTML = `
-        <div class="a4-title">Listado Resumen mensual del registro de jornada</div>
-
-        <table class="a4-meta-table">
-          <tr>
-            <td class="a4-meta-label">Empresa</td>
-            <td class="a4-meta-val">${pdfMeta.empresa || ''}</td>
-            <td class="a4-meta-label">Trabajador</td>
-            <td class="a4-meta-val">${pdfMeta.trabajador || ''}</td>
-          </tr>
-          <tr>
-            <td class="a4-meta-label">CIF</td>
-            <td class="a4-meta-val">${pdfMeta.cif || ''}</td>
-            <td class="a4-meta-label">NIF</td>
-            <td class="a4-meta-val">${pdfMeta.nif || ''}</td>
-          </tr>
-          <tr>
-            <td class="a4-meta-label">Centro Trabajo</td>
-            <td class="a4-meta-val">${pdfMeta.centro || ''}</td>
-            <td class="a4-meta-label">Nº Afiliación</td>
-            <td class="a4-meta-val">${pdfMeta.naf || ''}</td>
-          </tr>
-          <tr>
-            <td class="a4-meta-label">CCC</td>
-            <td class="a4-meta-val">${pdfMeta.ccc || ''}</td>
-            <td class="a4-meta-label">Mes y año</td>
-            <td class="a4-meta-val"><strong>${monthUpper}</strong></td>
-          </tr>
-        </table>
-
-        <table class="a4-days-table">
-          <thead>
-            <tr>
-              <th>FECHA</th>
-              <th>HORA ENTRADA</th>
-              <th>HORA SALIDA</th>
-              <th>HORAS</th>
-              <th>HORAS EXTRAS</th>
-              <th>FIRMA DEL TRABAJADOR</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-        </table>
-
-        <table class="a4-totals-table">
-          <tr>
-            <td class="a4-total-label">TOTAL HORAS</td>
-            <td style="width: 14%;"></td>
-            <td class="a4-total-box">${totalOrd > 0 ? totalOrd : '0'}</td>
-            <td class="a4-total-box">${totalExtraComp > 0 ? totalExtraComp : ''}</td>
-            <td style="width: 30%;"></td>
-          </tr>
-        </table>
-
-        <div class="a4-signoff-row">
-          <div class="a4-signoff-left">
-            <div>En <strong>${pdfMeta.ciudad || '________________'}</strong></div>
-            <div class="a4-signoff-caption">Firma Empresa:</div>
-          </div>
-          <div class="a4-signoff-right">
-            <div>a fecha <strong>${lastDayFormatted}</strong></div>
-            <div class="a4-signoff-caption">Firma del Trabajador:</div>
-            ${finalWorkerSigHtml}
-          </div>
-        </div>
-      `;
-    }
-
-    async function downloadCleanPdf() {
+    // Generación vectorial nativa con jsPDF (nunca sale en blanco en iOS Safari y sin pies de página)
+    function downloadVectorPdf() {
       const btn = document.getElementById('btnDownloadPdf');
       const originalText = btn.textContent;
       btn.disabled = true;
@@ -2447,25 +2131,207 @@
         if (hasStrokes && !signatureDataUrl) {
           signatureDataUrl = canvas.toDataURL('image/png');
           renderShiftsList();
-        } else {
-          buildOfficialA4Sheet();
         }
 
-        const element = document.getElementById('officialA4Sheet');
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
         const monthVal = getActiveMonthVal();
-        const filename = `Registro_Jornada_${monthVal}.pdf`;
+        const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+        const monthUpper = `${MONTH_NAMES[viewMonth].toUpperCase()} ${viewYear}`;
+        const lastDayFormatted = `${daysInMonth}-${viewMonth}-${viewYear}`;
 
-        const opt = {
-          margin: 0,
-          filename: filename,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, logging: false },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
+        const monthShifts = shifts
+          .filter(s => s.date.startsWith(monthVal))
+          .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 
-        await html2pdf().set(opt).from(element).save();
+        const uniqueDates = [...new Set(monthShifts.map(s => s.date))];
+        let totalOrd = 0;
+        let totalExtraComp = 0;
+
+        const filledEntries = uniqueDates.map(isoDate => {
+          const dayItems = monthShifts.filter(s => s.date === isoDate);
+          const firstStart = dayItems[0].start;
+          const lastEnd = dayItems[dayItems.length - 1].end;
+          let dayOrd = 0;
+          let dayExtra = 0;
+
+          dayItems.forEach(item => {
+            const h = calcHours(item.start, item.end);
+            if (item.type === 'ordinaria') {
+              dayOrd += h;
+              totalOrd += h;
+            } else {
+              dayExtra += h;
+              totalExtraComp += h;
+            }
+          });
+
+          return {
+            dateLabel: formatDateSalamanca(isoDate),
+            start: firstStart,
+            end: lastEnd,
+            ord: dayOrd > 0 ? String(dayOrd) : '',
+            extra: dayExtra > 0 ? String(dayExtra) : ''
+          };
+        });
+
+        // Márgenes A4
+        const leftX = 12;
+        const totalW = 186;
+        let y = 14;
+
+        doc.setDrawColor(35, 35, 35);
+        doc.setLineWidth(0.25);
+        doc.setTextColor(0, 0, 0);
+
+        // Título centrado
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text('Listado Resumen mensual del registro de jornada', 105, y, { align: 'center' });
+        y += 5;
+
+        // Tabla superior de metadatos (4 filas)
+        const metaRows = [
+          ['Empresa', pdfMeta.empresa || '', 'Trabajador', pdfMeta.trabajador || ''],
+          ['CIF', pdfMeta.cif || '', 'NIF', pdfMeta.nif || ''],
+          ['Centro Trabajo', pdfMeta.centro || '', 'Nº Afiliación', pdfMeta.naf || ''],
+          ['CCC', pdfMeta.ccc || '', 'Mes y año', monthUpper]
+        ];
+
+        const mWidths = [28, 65, 28, 65];
+        const mRowH = 5.6;
+
+        doc.setFontSize(8.2);
+        metaRows.forEach((row, rIdx) => {
+          let x = leftX;
+          row.forEach((val, cIdx) => {
+            const w = mWidths[cIdx];
+            if (cIdx === 0 || cIdx === 2) {
+              doc.setFillColor(217, 217, 217);
+              doc.rect(x, y, w, mRowH, 'FD');
+              doc.setFont('helvetica', 'bold');
+            } else {
+              doc.setFillColor(255, 255, 255);
+              doc.rect(x, y, w, mRowH, 'D');
+              doc.setFont('helvetica', rIdx === 3 && cIdx === 3 ? 'bold' : 'normal');
+            }
+            doc.text(String(val), x + 2, y + 3.9);
+            x += w;
+          });
+          y += mRowH;
+        });
+
+        y += 3;
+
+        // Cabecera de la tabla de 30 filas
+        const colWidths = [26, 26, 26, 26, 26, 56]; // Suma = 186mm
+        const headers = ['FECHA', 'HORA ENTRADA', 'HORA SALIDA', 'HORAS', 'HORAS EXTRAS', 'FIRMA DEL TRABAJADOR'];
+        const headH = 7;
+
+        let x = leftX;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        headers.forEach((hText, idx) => {
+          const w = colWidths[idx];
+          doc.setFillColor(217, 217, 217);
+          doc.rect(x, y, w, headH, 'FD');
+          doc.text(hText, x + w / 2, y + 4.6, { align: 'center' });
+          x += w;
+        });
+        y += headH;
+
+        // 30 filas limpias (solo rellenas las trabajadas)
+        const totalRows = Math.max(30, filledEntries.length);
+        const rowH = totalRows > 30 ? 5.6 : 6.0;
+
+        doc.setFontSize(8.5);
+        for (let i = 0; i < totalRows; i++) {
+          const entry = filledEntries[i];
+          x = leftX;
+
+          for (let c = 0; c < colWidths.length; c++) {
+            doc.rect(x, y, colWidths[c], rowH, 'D');
+            x += colWidths[c];
+          }
+
+          if (entry) {
+            doc.setFont('helvetica', 'normal');
+            doc.text(entry.dateLabel, leftX + colWidths[0] / 2, y + 4.1, { align: 'center' });
+            doc.text(entry.start, leftX + colWidths[0] + colWidths[1] / 2, y + 4.1, { align: 'center' });
+            doc.text(entry.end, leftX + colWidths[0] + colWidths[1] + colWidths[2] / 2, y + 4.1, { align: 'center' });
+
+            doc.setFont('helvetica', 'bold');
+            if (entry.ord) {
+              doc.text(entry.ord, leftX + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] / 2, y + 4.1, { align: 'center' });
+            }
+            if (entry.extra) {
+              doc.text(entry.extra, leftX + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + colWidths[4] / 2, y + 4.1, { align: 'center' });
+            }
+
+            if (signatureDataUrl) {
+              const sigX = leftX + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + colWidths[4] + 15;
+              doc.addImage(signatureDataUrl, 'PNG', sigX, y + 0.5, 26, rowH - 1);
+            }
+          }
+
+          y += rowH;
+        }
+
+        y += 2.5;
+
+        // Fila TOTAL HORAS
+        const totLabelW = colWidths[0] + colWidths[1]; // 52mm
+        const gapW = colWidths[2]; // 26mm
+        const totOrdW = colWidths[3]; // 26mm
+        const totExtW = colWidths[4]; // 26mm
+        const totH = 6;
+
+        doc.setFillColor(217, 217, 217);
+        doc.rect(leftX, y, totLabelW, totH, 'FD');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.text('TOTAL HORAS', leftX + 2, y + 4.1);
+
+        const ordBoxX = leftX + totLabelW + gapW;
+        doc.rect(ordBoxX, y, totOrdW, totH, 'D');
+        doc.text(String(totalOrd > 0 ? totalOrd : 0), ordBoxX + totOrdW / 2, y + 4.1, { align: 'center' });
+
+        const extBoxX = ordBoxX + totOrdW;
+        doc.rect(extBoxX, y, totExtW, totH, 'D');
+        if (totalExtraComp > 0) {
+          doc.text(String(totalExtraComp), extBoxX + totExtW / 2, y + 4.1, { align: 'center' });
+        }
+
+        y += totH + 5;
+
+        // Pie de localidad, fecha y firmas
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.8);
+        doc.text('En ', leftX, y);
+        doc.setFont('helvetica', 'bold');
+        doc.text(pdfMeta.ciudad || '________________', leftX + 6, y);
+
+        const rightColX = 112;
+        doc.setFont('helvetica', 'normal');
+        doc.text('a fecha ', rightColX, y);
+        doc.setFont('helvetica', 'bold');
+        doc.text(lastDayFormatted, rightColX + 12, y);
+
+        y += 5;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.text('Firma Empresa:', leftX, y);
+        doc.text('Firma del Trabajador:', rightColX, y);
+
+        if (signatureDataUrl) {
+          doc.addImage(signatureDataUrl, 'PNG', rightColX + 2, y + 1.5, 38, 13);
+        }
+
+        // Descarga directa como archivo PDF limpio
+        doc.save(`Registro_Jornada_${monthVal}.pdf`);
       } catch (err) {
-        alert('No se pudo generar el PDF directo. Inténtalo de nuevo.');
+        alert('Error al generar el PDF: ' + (err && err.message ? err.message : 'inténtalo de nuevo'));
       } finally {
         btn.disabled = false;
         btn.textContent = originalText;
