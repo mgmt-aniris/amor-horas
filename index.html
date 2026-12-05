@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --bg-ivory: #FAF8F6;
@@ -1027,6 +1028,11 @@
       background: var(--burgundy-dark);
     }
 
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .btn-outline {
       background: transparent;
       border: 1px solid var(--border);
@@ -1138,179 +1144,161 @@
     }
 
     /* =====================================================================
-       PLANTILLA OFICIAL A4 SIN ENCABEZADOS NI PIES DEL NAVEGADOR
+       PLANTILLA OFICIAL A4 PARA GENERACIÓN DIRECTA DE PDF LIMPIO (1 HOJA)
        ===================================================================== */
+    .pdf-render-sandbox {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 210mm;
+      background: #FFFFFF;
+      z-index: -1;
+    }
+
     .official-a4-sheet {
-      display: none;
+      width: 210mm;
+      min-height: 296mm;
+      padding: 9mm 11mm;
+      background: #FFFFFF;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    @page {
-      size: A4 portrait;
-      margin: 0;
+    .a4-title {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: #000000;
     }
 
-    @media print {
-      html, body {
-        background: #FFFFFF !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        color: #000000 !important;
-        font-family: Arial, Helvetica, sans-serif !important;
-        height: auto !important;
-      }
+    .a4-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 7px;
+      font-size: 9.5px;
+      color: #000000;
+    }
 
-      .top-bar, header, main, .edit-dock, .modal-backdrop {
-        display: none !important;
-      }
+    .a4-meta-table td {
+      border: 1px solid #222222;
+      padding: 3px 6px;
+      height: 18px;
+    }
 
-      .official-a4-sheet {
-        display: block !important;
-        width: 100%;
-        padding: 8mm 11mm;
-        color: #000000;
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
+    .a4-meta-label {
+      background-color: #D9D9D9;
+      font-weight: 600;
+      width: 15%;
+    }
 
-      .a4-title {
-        text-align: center;
-        font-size: 13px;
-        font-weight: 700;
-        margin-bottom: 6px;
-      }
+    .a4-meta-val {
+      width: 35%;
+      font-weight: 500;
+    }
 
-      .a4-meta-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 6px;
-        font-size: 9px;
-      }
+    .a4-days-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+      color: #000000;
+    }
 
-      .a4-meta-table td {
-        border: 1px solid #222222;
-        padding: 2.5px 5px;
-        height: 16px;
-      }
+    .a4-days-table th {
+      background-color: #D9D9D9;
+      border: 1px solid #222222;
+      padding: 4px 3px;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
 
-      .a4-meta-label {
-        background-color: #D9D9D9 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        font-weight: 600;
-        width: 15%;
-      }
+    .a4-days-table td {
+      border: 1px solid #222222;
+      padding: 1px 4px;
+      height: 18px;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1.05;
+    }
 
-      .a4-meta-val {
-        width: 35%;
-        font-weight: 500;
-      }
+    .a4-days-table td.col-date {
+      width: 14%;
+    }
 
-      .a4-days-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 9px;
-      }
+    .a4-days-table td.col-time {
+      width: 14%;
+    }
 
-      .a4-days-table th {
-        background-color: #D9D9D9 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        border: 1px solid #222222;
-        padding: 3.5px 3px;
-        text-align: center;
-        font-size: 8px;
-        font-weight: 700;
-        line-height: 1.15;
-      }
+    .a4-days-table td.col-hours {
+      width: 14%;
+      font-weight: 600;
+    }
 
-      .a4-days-table td {
-        border: 1px solid #222222;
-        padding: 1px 4px;
-        height: 16.5px;
-        text-align: center;
-        vertical-align: middle;
-        line-height: 1.05;
-      }
+    .a4-days-table td.col-sig {
+      width: 30%;
+      padding: 0 4px;
+    }
 
-      .a4-days-table td.col-date {
-        width: 14%;
-        font-variant-numeric: tabular-nums;
-      }
+    .a4-sig-img {
+      height: 15px;
+      max-width: 95px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+    }
 
-      .a4-days-table td.col-time {
-        width: 14%;
-        font-variant-numeric: tabular-nums;
-      }
+    .a4-totals-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #000000;
+    }
 
-      .a4-days-table td.col-hours {
-        width: 14%;
-        font-weight: 600;
-      }
+    .a4-totals-table td {
+      padding: 3px 4px;
+    }
 
-      .a4-days-table td.col-sig {
-        width: 30%;
-        padding: 0 4px;
-      }
+    .a4-total-label {
+      background-color: #D9D9D9;
+      border: 1px solid #222222;
+      font-weight: 700;
+      width: 28%;
+    }
 
-      .a4-sig-img {
-        height: 14px;
-        max-width: 90px;
-        object-fit: contain;
-        display: inline-block;
-        vertical-align: middle;
-      }
+    .a4-total-box {
+      border: 1px solid #222222;
+      text-align: center;
+      font-weight: 700;
+      width: 14%;
+    }
 
-      .a4-totals-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 5px;
-        font-size: 9.5px;
-      }
+    .a4-signoff-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 9px;
+      font-size: 10px;
+      color: #000000;
+    }
 
-      .a4-totals-table td {
-        padding: 2.5px 4px;
-      }
+    .a4-signoff-left, .a4-signoff-right {
+      width: 48%;
+    }
 
-      .a4-total-label {
-        background-color: #D9D9D9 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        border: 1px solid #222222;
-        font-weight: 700;
-        width: 28%;
-      }
+    .a4-signoff-caption {
+      margin-top: 5px;
+      font-size: 9.5px;
+    }
 
-      .a4-total-box {
-        border: 1px solid #222222;
-        text-align: center;
-        font-weight: 700;
-        width: 14%;
-      }
-
-      .a4-signoff-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        margin-top: 7px;
-        font-size: 9.5px;
-      }
-
-      .a4-signoff-left, .a4-signoff-right {
-        width: 48%;
-      }
-
-      .a4-signoff-caption {
-        margin-top: 4px;
-        font-size: 9px;
-      }
-
-      .a4-worker-final-sig {
-        height: 28px;
-        max-width: 135px;
-        object-fit: contain;
-        display: block;
-        margin-top: 2px;
-      }
+    .a4-worker-final-sig {
+      height: 32px;
+      max-width: 145px;
+      object-fit: contain;
+      display: block;
+      margin-top: 3px;
     }
   </style>
 </head>
@@ -1500,10 +1488,10 @@
       <div class="shift-cards-list" id="shiftCardsList"></div>
     </section>
 
-    <!-- 5. Módulo de Firma Electrónica Avanzada y Exportación PDF Oficial -->
+    <!-- 5. Módulo de Firma Electrónica Avanzada y Descarga Directa PDF -->
     <section class="card no-print">
       <div class="card-title">
-        <span>Validación y Exportación PDF Oficial</span>
+        <span>Validación y Descarga PDF Oficial</span>
       </div>
       <p style="font-size: 13px; color: var(--ink-muted);">
         Dibuja tu rúbrica en el recuadro y se estampará automáticamente en cada día trabajado y al pie de la hoja oficial A4.
@@ -1528,8 +1516,8 @@
         <button type="button" class="btn btn-gold" onclick="signAndSeal()">
           Validar Mes y Generar Sello SHA-256
         </button>
-        <button type="button" class="btn btn-primary" style="width: 100%; height: 46px;" onclick="printOfficialSheet()">
-          Imprimir / Guardar PDF Oficial (1 Hoja A4)
+        <button type="button" class="btn btn-primary" id="btnDownloadPdf" style="width: 100%; height: 46px;" onclick="downloadCleanPdf()">
+          Descargar PDF Oficial Limpio (1 Hoja A4)
         </button>
       </div>
 
@@ -1542,10 +1530,10 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       HOJA OFICIAL A4 CALCADA AL IMPRESO DE SALAMANCA (1 SOLA HOJA)
-       ===================================================================== -->
-  <section class="official-a4-sheet" id="officialA4Sheet"></section>
+  <!-- Contenedor oculto donde se renderiza la hoja A4 limpia para exportar directo a PDF -->
+  <div class="pdf-render-sandbox">
+    <section class="official-a4-sheet" id="officialA4Sheet"></section>
+  </div>
 
   <!-- Barra flotante inferior de Modo Edición -->
   <div class="edit-dock no-print" id="editDock">
@@ -1630,7 +1618,7 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="closePdfDataModal()">Cerrar ✕</button>
       </div>
       <p style="font-size: 12px; color: var(--ink-muted); margin-bottom: 12px;">
-        Estos datos se guardan solo en tu navegador y rellenan las casillas superiores de la hoja oficial al imprimir.
+        Estos datos se guardan solo en tu navegador y rellenan las casillas superiores de la hoja oficial al descargar el PDF.
       </p>
       <div class="form-grid">
         <div class="field" style="grid-column: span 2;">
@@ -2392,14 +2380,39 @@
       `;
     }
 
-    function printOfficialSheet() {
-      if (hasStrokes && !signatureDataUrl) {
-        signatureDataUrl = canvas.toDataURL('image/png');
-        renderShiftsList();
-      } else {
-        buildOfficialA4Sheet();
+    async function downloadCleanPdf() {
+      const btn = document.getElementById('btnDownloadPdf');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Generando PDF limpio...';
+
+      try {
+        if (hasStrokes && !signatureDataUrl) {
+          signatureDataUrl = canvas.toDataURL('image/png');
+          renderShiftsList();
+        } else {
+          buildOfficialA4Sheet();
+        }
+
+        const element = document.getElementById('officialA4Sheet');
+        const monthVal = getActiveMonthVal();
+        const filename = `Registro_Jornada_${monthVal}.pdf`;
+
+        const opt = {
+          margin: 0,
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        await html2pdf().set(opt).from(element).save();
+      } catch (err) {
+        alert('No se pudo generar el PDF directo. Inténtalo de nuevo.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
-      window.print();
     }
 
     function addManualShift() {
