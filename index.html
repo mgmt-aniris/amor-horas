@@ -1315,7 +1315,7 @@
         <span class="brand-sub">Portal de Control de Horas</span>
       </div>
       <div class="badge-eidas">
-        <span>●</span> Firma eIDAS / SHA-256
+        <span>●</span> Guardado Automático
       </div>
     </div>
   </header>
@@ -1325,7 +1325,7 @@
     <section class="card">
       <div class="card-title">
         <span>Ficha del Empleado</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="openPdfDataModal()">✎ Datos PDF</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openPdfDataModal()">✎ Datos PDF / Copia</button>
       </div>
       <div class="meta-grid">
         <div class="meta-item">
@@ -1342,7 +1342,7 @@
         </div>
         <div class="meta-item">
           <label>Periodo Activo</label>
-          <span class="active-period-pill" id="activePeriodBadge">Diciembre 2026</span>
+          <span class="active-period-pill" id="activePeriodBadge">Noviembre 2026</span>
         </div>
       </div>
     </section>
@@ -1352,7 +1352,7 @@
       <div class="cal-top-controls">
         <div class="month-nav-group">
           <button type="button" class="nav-arrow-btn" aria-label="Mes anterior" onclick="changeMonth(-1)">‹</button>
-          <div class="cal-month-heading" id="calTitle">Diciembre 2026</div>
+          <div class="cal-month-heading" id="calTitle">Noviembre 2026</div>
           <button type="button" class="nav-arrow-btn" aria-label="Mes siguiente" onclick="changeMonth(1)">›</button>
         </div>
         <div class="cal-header-actions">
@@ -1438,7 +1438,7 @@
           </div>
           <div class="field">
             <label>Fecha</label>
-            <input type="date" id="inDate" value="2026-12-05" />
+            <input type="date" id="inDate" value="2026-11-28" />
           </div>
           <div class="field">
             <label>Tipo de Hora</label>
@@ -1477,13 +1477,13 @@
 
     <!-- 4. Desplegable del Listado Resumen Mensual -->
     <button type="button" class="list-accordion-btn no-print" id="listToggleBtn" onclick="toggleListCard()">
-      <span id="listToggleLabel">Ver desglose · Diciembre 2026 (9)</span>
+      <span id="listToggleLabel">Ver desglose · Noviembre 2026 (0)</span>
       <span class="list-accordion-arrow" id="listToggleArrow">▾</span>
     </button>
 
     <section class="card list-card" id="listCard">
       <div class="card-title">
-        <span id="listTableTitle">Resumen Mensual · Diciembre 2026</span>
+        <span id="listTableTitle">Resumen Mensual · Noviembre 2026</span>
       </div>
       <div class="shift-cards-list" id="shiftCardsList"></div>
     </section>
@@ -1610,15 +1610,15 @@
     </div>
   </div>
 
-  <!-- Modal Datos de Cabecera para el PDF Oficial -->
+  <!-- Modal Datos de Cabecera para el PDF Oficial y Copia de Seguridad -->
   <div class="modal-backdrop" id="pdfDataModal" onclick="if(event.target===this) closePdfDataModal()">
     <div class="modal-sheet">
       <div class="card-title">
-        <span>Datos para el PDF Oficial</span>
+        <span>Datos PDF y Copia de Seguridad</span>
         <button type="button" class="btn btn-outline btn-sm" onclick="closePdfDataModal()">Cerrar ✕</button>
       </div>
       <p style="font-size: 12px; color: var(--ink-muted); margin-bottom: 12px;">
-        Estos datos se guardan solo en tu navegador y rellenan las casillas superiores de la hoja oficial al descargar el PDF.
+        Tanto estos datos como todos tus turnos mensuales se guardan automáticamente en este dispositivo.
       </p>
       <div class="form-grid">
         <div class="field" style="grid-column: span 2;">
@@ -1655,6 +1655,15 @@
         </div>
         <div class="form-submit">
           <button type="button" class="btn btn-primary" style="width: 100%;" onclick="savePdfMeta()">Guardar Datos del PDF</button>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px;">
+        <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px;">Copia de Seguridad de Turnos</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="exportBackupJson()">↓ Descargar copia</button>
+          <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="document.getElementById('backupFileInput').click()">↑ Restaurar copia</button>
+          <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
         </div>
       </div>
     </div>
@@ -1749,8 +1758,10 @@
     let isEditMode = false;
     let inspectedDate = null;
 
-    let viewYear = 2026;
-    let viewMonth = 12;
+    // Arranque en el mes actual real del dispositivo
+    const now = new Date();
+    let viewYear = now.getFullYear();
+    let viewMonth = now.getMonth() + 1;
 
     function getActiveMonthVal() {
       return `${viewYear}-${String(viewMonth).padStart(2, '0')}`;
@@ -1762,6 +1773,61 @@
 
     function saveTemplates() {
       localStorage.setItem('amor_shift_templates', JSON.stringify(templates));
+    }
+
+    // Almacenamiento permanente de todos los turnos en localStorage
+    const SHIFTS_STORAGE_KEY = 'amor_saved_shifts_v1';
+    let shifts = JSON.parse(localStorage.getItem(SHIFTS_STORAGE_KEY) || '[]');
+
+    function saveShifts() {
+      localStorage.setItem(SHIFTS_STORAGE_KEY, JSON.stringify(shifts));
+    }
+
+    function exportBackupJson() {
+      const data = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        pdfMeta,
+        templates,
+        shifts
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Copia_Horas_Amor_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.shifts)) {
+            shifts = parsed.shifts;
+            saveShifts();
+          }
+          if (Array.isArray(parsed.templates)) {
+            templates = parsed.templates;
+            saveTemplates();
+          }
+          if (parsed.pdfMeta) {
+            pdfMeta = parsed.pdfMeta;
+            localStorage.setItem('amor_pdf_meta_v3', JSON.stringify(pdfMeta));
+          }
+          renderAll();
+          closePdfDataModal();
+          alert('Copia de seguridad restaurada correctamente.');
+        } catch {
+          alert('El archivo seleccionado no es una copia válida.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
     }
 
     function populateHourSelects() {
@@ -1779,18 +1845,6 @@
       document.getElementById('tplEndH').value = '21';
     }
     populateHourSelects();
-
-    let shifts = [
-      { id: 1, date: '2026-12-03', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 2, date: '2026-12-04', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 3, date: '2026-12-05', start: '12:00', end: '20:00', type: 'ordinaria', label: 'Todo el día', color: '#16A34A' },
-      { id: 4, date: '2026-12-10', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 5, date: '2026-12-11', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 6, date: '2026-12-12', start: '12:00', end: '20:00', type: 'ordinaria', label: 'Todo el día', color: '#16A34A' },
-      { id: 7, date: '2026-12-17', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 8, date: '2026-12-18', start: '17:00', end: '21:00', type: 'ordinaria', label: 'Tarde', color: '#2563EB' },
-      { id: 9, date: '2026-12-19', start: '12:00', end: '20:00', type: 'ordinaria', label: 'Todo el día', color: '#16A34A' }
-    ];
 
     let signatureDataUrl = null;
     let isListOpen = false;
@@ -1811,10 +1865,11 @@
     }
 
     function goToInitialMonth() {
-      viewYear = 2026;
-      viewMonth = 12;
+      const today = new Date();
+      viewYear = today.getFullYear();
+      viewMonth = today.getMonth() + 1;
       closeDayInspector();
-      document.getElementById('inDate').value = '2026-12-05';
+      document.getElementById('inDate').value = today.toISOString().slice(0, 10);
       invalidateSeal();
       renderAll();
     }
@@ -1987,6 +2042,7 @@
 
       if (activeToolId === 'ERASER') {
         shifts = shifts.filter(s => s.date !== isoDate);
+        saveShifts();
         invalidateSeal();
         renderAll();
         return;
@@ -2013,6 +2069,7 @@
         label: tpl.name,
         color: tpl.color
       });
+      saveShifts();
       invalidateSeal();
       renderAll();
     }
@@ -2441,6 +2498,7 @@
         label: `${start}–${end}`,
         color: '#4A0D18'
       });
+      saveShifts();
 
       const [y, m] = date.split('-').map(Number);
       viewYear = y;
@@ -2452,6 +2510,7 @@
 
     function removeShift(id) {
       shifts = shifts.filter(s => s.id !== id);
+      saveShifts();
       invalidateSeal();
       renderAll();
     }
@@ -2583,6 +2642,7 @@
       document.getElementById('certBox').classList.add('visible');
     }
 
+    document.getElementById('inDate').value = new Date().toISOString().slice(0, 10);
     renderAll();
   </script>
 </body>
