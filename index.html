@@ -1138,7 +1138,7 @@
     }
 
     /* =====================================================================
-       PLANTILLA OFICIAL A4 CALCADA AL IMPRESO DE SALAMANCA (1 SOLA HOJA)
+       PLANTILLA OFICIAL A4 SIN ENCABEZADOS NI PIES DEL NAVEGADOR
        ===================================================================== */
     .official-a4-sheet {
       display: none;
@@ -1146,7 +1146,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 7mm 10mm;
+      margin: 0;
     }
 
     @media print {
@@ -1166,6 +1166,7 @@
       .official-a4-sheet {
         display: block !important;
         width: 100%;
+        padding: 8mm 11mm;
         color: #000000;
         page-break-inside: avoid;
         break-inside: avoid;
@@ -1353,7 +1354,7 @@
         </div>
         <div class="meta-item">
           <label>Periodo Activo</label>
-          <span class="active-period-pill" id="activePeriodBadge">Noviembre 2026</span>
+          <span class="active-period-pill" id="activePeriodBadge">Diciembre 2026</span>
         </div>
       </div>
     </section>
@@ -1363,7 +1364,7 @@
       <div class="cal-top-controls">
         <div class="month-nav-group">
           <button type="button" class="nav-arrow-btn" aria-label="Mes anterior" onclick="changeMonth(-1)">‹</button>
-          <div class="cal-month-heading" id="calTitle">Noviembre 2026</div>
+          <div class="cal-month-heading" id="calTitle">Diciembre 2026</div>
           <button type="button" class="nav-arrow-btn" aria-label="Mes siguiente" onclick="changeMonth(1)">›</button>
         </div>
         <div class="cal-header-actions">
@@ -1449,7 +1450,7 @@
           </div>
           <div class="field">
             <label>Fecha</label>
-            <input type="date" id="inDate" value="2026-11-28" />
+            <input type="date" id="inDate" value="2026-12-05" />
           </div>
           <div class="field">
             <label>Tipo de Hora</label>
@@ -1488,13 +1489,13 @@
 
     <!-- 4. Desplegable del Listado Resumen Mensual -->
     <button type="button" class="list-accordion-btn no-print" id="listToggleBtn" onclick="toggleListCard()">
-      <span id="listToggleLabel">Ver desglose · Noviembre 2026 (9)</span>
+      <span id="listToggleLabel">Ver desglose · Diciembre 2026 (9)</span>
       <span class="list-accordion-arrow" id="listToggleArrow">▾</span>
     </button>
 
     <section class="card list-card" id="listCard">
       <div class="card-title">
-        <span id="listTableTitle">Resumen Mensual · Noviembre 2026</span>
+        <span id="listTableTitle">Resumen Mensual · Diciembre 2026</span>
       </div>
       <div class="shift-cards-list" id="shiftCardsList"></div>
     </section>
@@ -1654,11 +1655,11 @@
         </div>
         <div class="field">
           <label>NIF / NIE</label>
-          <input type="text" id="cfgNif" placeholder="Ej. 00000000X" />
+          <input type="text" id="cfgNif" placeholder="70883680A" />
         </div>
         <div class="field">
           <label>Nº Afiliación SS</label>
-          <input type="text" id="cfgNaf" placeholder="Ej. 37/0000000000" />
+          <input type="text" id="cfgNaf" placeholder="371011293290" />
         </div>
         <div class="field" style="grid-column: span 2;">
           <label>Localidad (pie de firma)</label>
@@ -1681,12 +1682,12 @@
       centro: 'CI SALAMANCA',
       ccc: '28/179273673',
       trabajador: 'Eloy Sánchez García',
-      nif: '',
-      naf: '',
+      nif: '70883680A',
+      naf: '371011293290',
       ciudad: 'Salamanca'
     };
 
-    let pdfMeta = JSON.parse(localStorage.getItem('amor_pdf_meta_v2') || 'null') || DEFAULT_PDF_META;
+    let pdfMeta = JSON.parse(localStorage.getItem('amor_pdf_meta_v3') || 'null') || DEFAULT_PDF_META;
 
     function applyPdfMetaToUI() {
       document.getElementById('uiWorkerName').textContent = pdfMeta.trabajador || '—';
@@ -1721,7 +1722,7 @@
         naf: document.getElementById('cfgNaf').value.trim(),
         ciudad: document.getElementById('cfgCiudad').value.trim()
       };
-      localStorage.setItem('amor_pdf_meta_v2', JSON.stringify(pdfMeta));
+      localStorage.setItem('amor_pdf_meta_v3', JSON.stringify(pdfMeta));
       applyPdfMetaToUI();
       buildOfficialA4Sheet();
       closePdfDataModal();
@@ -2176,7 +2177,6 @@
       return `${d}/${m}/${y}`;
     }
 
-    // Formato exacto del impreso de Salamanca: 1-12-2026 (sin cero inicial en el día)
     function formatDateSalamanca(iso) {
       const [y, m, d] = iso.split('-');
       return `${Number(d)}-${Number(m)}-${y}`;
@@ -2195,7 +2195,6 @@
       const monthVal = getActiveMonthVal();
       let ord = 0, comp = 0, extra = 0;
 
-      // Orden cronológico ascendente: del primer día del mes al último
       const monthShifts = shifts
         .filter(s => s.date.startsWith(monthVal))
         .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
@@ -2243,10 +2242,8 @@
       buildOfficialA4Sheet();
     }
 
-    // Genera la hoja A4 oficial calcada a la carpeta de trabajo (30 filas limpias + días trabajados)
     function buildOfficialA4Sheet() {
       const sheet = document.getElementById('officialA4Sheet');
-      const monthStr = String(viewMonth).padStart(2, '0');
       const monthVal = getActiveMonthVal();
       const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
       const monthUpper = `${MONTH_NAMES[viewMonth].toUpperCase()} ${viewYear}`;
@@ -2256,7 +2253,6 @@
         .filter(s => s.date.startsWith(monthVal))
         .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 
-      // Agrupar jornadas por día trabajado (solo los días con turno, el resto de líneas van en blanco)
       const uniqueDates = [...new Set(monthShifts.map(s => s.date))];
       let totalOrd = 0;
       let totalExtraComp = 0;
