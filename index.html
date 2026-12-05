@@ -1330,10 +1330,10 @@
       <div class="shift-cards-list" id="shiftCardsList"></div>
     </section>
 
-    <!-- 5. Módulo de Firma Electrónica Avanzada y Descarga Directa PDF -->
+    <!-- 5. Módulo de Firma Electrónica Avanzada y Compartir/Guardar PDF -->
     <section class="card">
       <div class="card-title">
-        <span>Validación y Descarga PDF Oficial</span>
+        <span>Validación y Exportación PDF Oficial</span>
       </div>
       <p style="font-size: 13px; color: var(--ink-muted);">
         Dibuja tu rúbrica en el recuadro y se estampará automáticamente en cada turno trabajado y al pie de la hoja oficial A4.
@@ -1359,7 +1359,7 @@
           Validar Mes y Generar Sello SHA-256
         </button>
         <button type="button" class="btn btn-primary" id="btnDownloadPdf" style="width: 100%; height: 46px;" onclick="downloadVectorPdf()">
-          Descargar PDF Oficial Limpio (1 Hoja A4)
+          Guardar / Compartir PDF Oficial (1 Hoja A4)
         </button>
       </div>
 
@@ -2120,8 +2120,8 @@
       updateListToggleText();
     }
 
-    // Generación vectorial nativa con jsPDF: 1 fila por cada turno individual (respeta turnos partidos con descanso)
-    function downloadVectorPdf() {
+    // Generación vectorial con jsPDF + apertura directa de la hoja de compartir de iOS
+    async function downloadVectorPdf() {
       const btn = document.getElementById('btnDownloadPdf');
       const originalText = btn.textContent;
       btn.disabled = true;
@@ -2148,7 +2148,6 @@
         let totalOrd = 0;
         let totalExtraComp = 0;
 
-        // Cada turno registrado genera su propia línea con su entrada y salida exacta
         const filledEntries = monthShifts.map(item => {
           const h = calcHours(item.start, item.end);
           let rowOrd = '';
@@ -2171,7 +2170,6 @@
           };
         });
 
-        // Márgenes A4
         const leftX = 12;
         let y = 14;
 
@@ -2235,7 +2233,6 @@
         });
         y += headH;
 
-        // Mínimo 30 filas; si hay más turnos se ajusta la altura para que siga cabiendo en 1 hoja A4
         const totalRows = Math.max(30, filledEntries.length);
         const availableBodyH = 180;
         const rowH = Math.min(6.0, availableBodyH / totalRows);
@@ -2277,10 +2274,10 @@
         y += 2.5;
 
         // Fila TOTAL HORAS
-        const totLabelW = colWidths[0] + colWidths[1]; // 52mm
-        const gapW = colWidths[2]; // 26mm
-        const totOrdW = colWidths[3]; // 26mm
-        const totExtW = colWidths[4]; // 26mm
+        const totLabelW = colWidths[0] + colWidths[1];
+        const gapW = colWidths[2];
+        const totOrdW = colWidths[3];
+        const totExtW = colWidths[4];
         const totH = 6;
 
         doc.setFillColor(217, 217, 217);
@@ -2324,9 +2321,23 @@
           doc.addImage(signatureDataUrl, 'PNG', rightColX + 2, y + 1.5, 38, 13);
         }
 
-        doc.save(`Registro_Jornada_${monthVal}.pdf`);
+        const fileName = `Registro_Jornada_${monthVal}.pdf`;
+        const pdfBlob = doc.output('blob');
+        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+        // Abrir directamente el menú nativo de compartir de iOS (Guardar en Archivos / WhatsApp / Mail)
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            files: [pdfFile],
+            title: `Registro de Jornada ${monthUpper}`
+          });
+        } else {
+          doc.save(fileName);
+        }
       } catch (err) {
-        alert('Error al generar el PDF: ' + (err && err.message ? err.message : 'inténtalo de nuevo'));
+        if (err && err.name !== 'AbortError') {
+          alert('Error al generar el PDF: ' + (err.message || 'inténtalo de nuevo'));
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = originalText;
